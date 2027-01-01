@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>CIPHER MONARCH 2027</title>
 <link rel="manifest" href="./manifest.json">
+
 <style>
 :root{
   --bg:#07111f;--panel:#0d1b2b;--panel2:#12253a;
@@ -81,7 +82,6 @@ label{font-size:11px;color:var(--muted)}
 .quest-name{font-weight:700;font-size:13px;overflow-wrap:anywhere}
 .quest-meta{font-size:10px;color:var(--muted);margin-top:5px}
 .quest.done .quest-name{text-decoration:line-through;color:var(--muted)}
-.check{width:22px;height:22px;accent-color:var(--cyan)}
 .xp{color:var(--cyan);font-size:11px;white-space:nowrap}
 .pillar{padding:13px 0;border-bottom:1px solid var(--line)}
 .pillar:last-child{border:0}
@@ -109,11 +109,32 @@ label{font-size:11px;color:var(--muted)}
 .toast{
   position:fixed;bottom:90px;left:50%;transform:translate(-50%,150px);
   background:#12314a;border:1px solid var(--cyan);
-  padding:13px 18px;border-radius:12px;z-index:80;
+  padding:13px 18px;border-radius:12px;z-index:120;
   font-size:12px;transition:.25s;max-width:90%;text-align:center
 }
 .toast.show{transform:translate(-50%,0)}
 .stat-line{display:flex;justify-content:space-between;font-size:11px}
+.complete-btn{
+  background:linear-gradient(110deg,#12648a,#1748a2);
+  color:white;border:1px solid var(--cyan);
+  padding:9px 12px;border-radius:9px;
+  font-size:10px;font-weight:800;white-space:nowrap
+}
+.complete-btn:disabled{
+  background:#183a32;border-color:#23674e;
+  color:var(--green);opacity:1;cursor:default
+}
+.mode-overlay{
+  position:fixed;inset:0;z-index:100;
+  background:radial-gradient(ellipse at 50% 0%,#193b5b,transparent 55%),#07111f;
+  display:none;align-items:center;justify-content:center;
+  padding:25px;text-align:center
+}
+.mode-overlay.active{display:flex}
+.mode-box{width:min(430px,100%)}
+.mode-symbol{font-size:65px;margin-bottom:20px}
+.mode-title{font-size:27px;font-weight:900;letter-spacing:2px}
+.mode-description{color:var(--muted);font-size:13px;line-height:1.8}
 @media(min-width:650px){
   main{padding:30px 22px}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -121,15 +142,14 @@ label{font-size:11px;color:var(--muted)}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="logo">♛ CIPHER MONARCH</div>
-  <div class="header-right">● SYSTEM ONLINE</div>
+  <div class="header-right" id="headerStatus">● SYSTEM ONLINE</div>
 </header>
 
 <main>
-
 <section class="page active" id="dashboard">
   <div class="eyebrow">MONARCH PROTOCOL · 2027</div>
   <h1>Welcome back, <span id="welcomeName">Cipher</span>.</h1>
@@ -198,6 +218,7 @@ label{font-size:11px;color:var(--muted)}
   <div class="eyebrow">MISSION CONTROL</div>
   <h1>Daily Missions</h1>
   <p class="muted small">Complete a mission to earn experience in its pillar.</p>
+
   <div class="card">
     <h3>CREATE A MISSION</h3>
     <form id="questForm">
@@ -220,6 +241,7 @@ label{font-size:11px;color:var(--muted)}
       <button class="btn primary" type="submit">＋ CREATE MISSION</button>
     </form>
   </div>
+
   <div class="card">
     <div class="row"><h3>YOUR MISSIONS</h3><span class="small muted" id="questCount"></span></div>
     <div id="questList"></div>
@@ -230,6 +252,7 @@ label{font-size:11px;color:var(--muted)}
   <div class="eyebrow">DAILY OPERATIONS</div>
   <h1>Routine Protocol</h1>
   <p class="muted small">Your initial schedule and reminders.</p>
+
   <div class="card">
     <h3>WAKE-UP PROTOCOL</h3>
     <div class="row">
@@ -238,6 +261,7 @@ label{font-size:11px;color:var(--muted)}
     </div>
     <p class="small muted">Get up, prepare for the day and confirm your morning mission.</p>
   </div>
+
   <div class="card">
     <h3>BEDTIME PROTOCOL</h3>
     <div class="row">
@@ -246,6 +270,7 @@ label{font-size:11px;color:var(--muted)}
     </div>
     <p class="small muted">Put away distractions, prepare for tomorrow and begin winding down.</p>
   </div>
+
   <div class="card">
     <h3>REMINDER SETTINGS</h3>
     <label for="wakeTime">Wake-up reminder</label>
@@ -260,8 +285,9 @@ label{font-size:11px;color:var(--muted)}
     <button class="btn" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button>
     <p class="small muted" id="notificationStatus">Notification permission has not been requested.</p>
   </div>
+
   <div class="notice">
-    Browser reminders can work while this app is open. Reliable reminders after Android closes or suspends the app require a push-notification service. This version does not pretend to provide a guaranteed alarm.
+    Browser reminders can work while this app is open. Reliable reminders after Android closes or suspends the app require a push-notification service. This version does not provide a guaranteed alarm.
   </div>
 </section>
 
@@ -274,12 +300,27 @@ label{font-size:11px;color:var(--muted)}
 <section class="page" id="settings">
   <div class="eyebrow">SYSTEM CONFIGURATION</div>
   <h1>Settings</h1>
+
+  <div class="card">
+    <div class="eyebrow">SYSTEM MODE CONTROL</div>
+    <h3>OPERATING MODE</h3>
+    <div class="row">
+      <strong id="modeLabel">HOLIDAY MODE</strong>
+      <span class="rank" id="modeStatus">ACTIVE</span>
+    </div>
+    <p class="small muted" id="modeDescription">All Monarch features are running normally.</p>
+    <button class="btn primary" id="boardingModeButton" onclick="switchToBoarding()">
+      ACTIVATE BOARDING SCHOOL MODE
+    </button>
+  </div>
+
   <div class="card">
     <h3>MONARCH IDENTITY</h3>
     <label for="userName">Your display name</label>
     <input class="input" id="userName" maxlength="30">
     <button class="btn primary" onclick="saveName()">SAVE NAME</button>
   </div>
+
   <div class="card">
     <h3>DATA MANAGEMENT</h3>
     <p class="small muted">Keep a backup of your progress.</p>
@@ -288,28 +329,44 @@ label{font-size:11px;color:var(--muted)}
     <input class="input" type="file" id="importFile" accept=".json,application/json">
     <button class="btn" onclick="importBackup()">IMPORT BACKUP</button>
   </div>
+
   <div class="card">
     <h3>APPLICATION</h3>
     <p class="small muted">Install CIPHER MONARCH using Chrome's menu and Add to Home screen or Install app, when available.</p>
     <button class="btn" onclick="checkAppStatus()">CHECK PWA STATUS</button>
     <p class="small muted" id="appStatus"></p>
   </div>
+
   <div class="card">
     <h3>DANGER ZONE</h3>
     <p class="small muted">This permanently clears the saved Monarch progress on this website and device.</p>
     <button class="btn danger" onclick="resetSystem()">RESET SYSTEM</button>
   </div>
 </section>
-
 </main>
 
-<nav class="nav">
+<nav class="nav" id="mainNav">
   <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
   <button data-page="pillars" onclick="showPage('pillars')"><span>◈</span>Pillars</button>
   <button data-page="quests" onclick="showPage('quests')"><span>⚔</span>Quests</button>
   <button data-page="missions" onclick="showPage('missions')"><span>◷</span>Routine</button>
   <button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button>
 </nav>
+
+<div class="mode-overlay" id="boardingOverlay">
+  <div class="mode-box">
+    <div class="mode-symbol">♛</div>
+    <div class="eyebrow">CIPHER MONARCH · SYSTEM PAUSED</div>
+    <div class="mode-title">BOARDING SCHOOL MODE</div>
+    <p class="mode-description">
+      Your Monarch system is currently paused.<br>
+      Your XP, achievements, missions and progress are preserved.
+    </p>
+    <button class="btn primary" onclick="switchToHoliday()">
+      RETURN TO HOLIDAY MODE
+    </button>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -343,7 +400,7 @@ const DEFAULT_QUESTS = [
 
 function freshState(){
   return {
-    name:"Cipher",level:1,xp:0,totalXP:0,
+    name:"Cipher",mode:"holiday",level:1,xp:0,totalXP:0,
     pillars:JSON.parse(JSON.stringify(PILLARS)),
     quests:[],history:[],achievements:[],
     streak:0,lastActiveDate:"",
@@ -360,6 +417,7 @@ function loadState(){
       const base=freshState();
       return {
         ...base,...data,
+        mode:data.mode==="boarding"?"boarding":"holiday",
         pillars:{...base.pillars,...(data.pillars||{})},
         schedule:{...base.schedule,...(data.schedule||{})},
         reminderDates:data.reminderDates||{},
@@ -400,6 +458,10 @@ function migrateOldState(old){
 
 let state=loadState();
 
+function isBoardingMode(){
+  return state.mode==="boarding";
+}
+
 function save(){
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
   catch(e){toast("Could not save. Export a backup and check device storage.")}
@@ -410,16 +472,14 @@ function today(){
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
-function weekKey(){
-  const d=new Date();
-  const first=new Date(d.getFullYear(),0,1);
-  return d.getFullYear()+"-"+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);
-}
-
 function safeText(s){
   return String(s).replace(/[&<>"']/g,c=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
+}
+
+function safeId(s){
+  return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
 }
 
 function toast(message){
@@ -457,7 +517,9 @@ function addHistory(message){
 }
 
 function addXP(pillar,amount,reason){
+  if(isBoardingMode())return;
   if(!state.pillars[pillar]||!Number.isFinite(amount)||amount<=0)return;
+
   state.pillars[pillar].xp+=amount;
   state.totalXP+=amount;
   state.xp+=amount;
@@ -468,12 +530,15 @@ function addXP(pillar,amount,reason){
     state.level++;
     toast("LEVEL UP! MONARCH LEVEL "+state.level);
   }
+
   save();
   checkAchievements();
   renderAll();
 }
 
 function prepareDailyQuests(){
+  if(isBoardingMode())return;
+
   const key=today();
   DEFAULT_QUESTS.forEach((item,index)=>{
     const id="daily_"+key+"_"+index;
@@ -488,6 +553,8 @@ function prepareDailyQuests(){
 }
 
 function completeQuest(id){
+  if(isBoardingMode())return;
+
   const q=state.quests.find(x=>x.id===id);
   if(!q||isDoneToday(q))return;
 
@@ -508,26 +575,32 @@ function completeQuest(id){
 function updateStreak(){
   const key=today();
   if(state.lastActiveDate===key)return;
+
   const yesterday=new Date();
   yesterday.setDate(yesterday.getDate()-1);
   const y=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
+
   state.streak=state.lastActiveDate===y?state.streak+1:1;
   state.lastActiveDate=key;
   save();
 }
 
 function createQuest(event){
+  if(isBoardingMode()){event.preventDefault();return}
   event.preventDefault();
+
   const name=document.getElementById("questName").value.trim();
   const pillar=document.getElementById("questPillar").value;
   const xp=Number(document.getElementById("questReward").value);
   const frequency=document.getElementById("questFrequency").value;
+
   if(!name||!state.pillars[pillar])return;
 
   state.quests.unshift({
     id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2),
     name,pillar,xp,frequency,done:false,doneDates:[],created:today()
   });
+
   addHistory("MISSION CREATED · "+name);
   save();
   document.getElementById("questForm").reset();
@@ -536,8 +609,11 @@ function createQuest(event){
 }
 
 function deleteQuest(id){
+  if(isBoardingMode())return;
+
   const q=state.quests.find(x=>x.id===id);
   if(!q||!confirm("Delete this mission?"))return;
+
   state.quests=state.quests.filter(x=>x.id!==id);
   save();
   renderAll();
@@ -545,11 +621,18 @@ function deleteQuest(id){
 }
 
 function showPage(id){
+  if(isBoardingMode())return;
+
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+
+  const page=document.getElementById(id);
+  if(!page)return;
+  page.classList.add("active");
+
   const button=document.querySelector('.nav button[data-page="'+id+'"]');
   if(button)button.classList.add("active");
+
   renderAll();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -560,6 +643,7 @@ function renderPillars(){
     const next=[100,300,600,1000,1500].find(n=>p.xp<n)||1500;
     const previous=({E:0,D:100,C:300,B:600,A:1000,S:1500})[rank];
     const progress=rank==="S"?100:Math.min(100,(p.xp-previous)/(next-previous)*100);
+
     return `<div class="pillar">
       <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rank} RANK</span></div>
       <p class="small muted">${safeText(p.desc)}</p>
@@ -567,39 +651,76 @@ function renderPillars(){
       <div class="progress"><div style="width:${progress}%"></div></div>
     </div>`;
   }).join("");
+
   document.getElementById("pillarList").innerHTML=html;
-  document.getElementById("dashboardPillars").innerHTML=Object.entries(state.pillars).map(([id,p])=>
-    `<div class="pillar">
-      <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rankForXP(p.xp)}</span></div>
-      <div class="progress"><div style="width:${Math.min(100,p.xp/1500*100)}%"></div></div>
-    </div>`
-  ).join("");
+
+  document.getElementById("dashboardPillars").innerHTML=
+    Object.entries(state.pillars).map(([id,p])=>
+      `<div class="pillar">
+        <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rankForXP(p.xp)}</span></div>
+        <div class="progress"><div style="width:${Math.min(100,p.xp/1500*100)}%"></div></div>
+      </div>`
+    ).join("");
 }
 
 function renderQuests(){
-  const list=state.quests.filter(q=>q.frequency!=="daily"||q.created===today()||!isDoneToday(q));
+  const list=state.quests.filter(q=>
+    q.frequency!=="daily"||q.created===today()||!isDoneToday(q)
+  );
+
   document.getElementById("questCount").textContent=list.length+" missions";
-  document.getElementById("questList").innerHTML=list.length?list.map(q=>{
+
+  document.getElementById("questList").innerHTML=list.length?
+    list.map(q=>{
+      const done=isDoneToday(q);
+      const id=safeId(q.id);
+
+      return `<div class="quest ${done?"done":""}">
+        <div class="quest-info">
+          <div class="quest-name">${safeText(q.name)}</div>
+          <div class="quest-meta">
+            ${safeText(state.pillars[q.pillar]?.name||"Mission")}
+            · ${q.frequency==="daily"?"DAILY":"ONE TIME"}
+          </div>
+        </div>
+        <span class="xp">+${q.xp} XP</span>
+        <button type="button" class="complete-btn"
+          ${done?"disabled":""}
+          onclick="completeQuest('${id}')">
+          ${done?"COMPLETED":"COMPLETE"}
+        </button>
+        ${q.frequency!=="daily"?
+          `<button type="button" class="btn danger"
+            onclick="deleteQuest('${id}')">×</button>`:""}
+      </div>`;
+    }).join("")
+    :'<div class="empty">No missions available.</div>';
+
+  const daily=state.quests.filter(q=>
+    q.frequency==="daily"&&q.created===today()
+  );
+
+  document.getElementById("dashboardQuests").innerHTML=daily.map(q=>{
     const done=isDoneToday(q);
+    const id=safeId(q.id);
+
     return `<div class="quest ${done?"done":""}">
-      <input class="check" type="checkbox" ${done?"checked disabled":""} onchange="completeQuest('${q.id}')">
       <div class="quest-info">
         <div class="quest-name">${safeText(q.name)}</div>
-        <div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"Mission")} · ${q.frequency==="daily"?"DAILY":"ONE TIME"}</div>
+        <div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"")}</div>
       </div>
-      <span class="xp">+${q.xp}</span>
-      ${q.frequency!=="daily"?`<button class="btn danger" onclick="deleteQuest('${q.id}')">×</button>`:""}
+      <span class="xp">+${q.xp} XP</span>
+      <button type="button" class="complete-btn"
+        ${done?"disabled":""}
+        onclick="completeQuest('${id}')">
+        ${done?"DONE":"COMPLETE"}
+      </button>
     </div>`;
-  }).join(""):'<div class="empty">No missions available.</div>';
-  document.getElementById("dashboardQuests").innerHTML=state.quests.filter(q=>q.frequency==="daily").map(q=>
-    `<div class="quest ${isDoneToday(q)?"done":""}">
-      <input class="check" type="checkbox" ${isDoneToday(q)?"checked disabled":""} onchange="completeQuest('${q.id}')">
-      <div class="quest-info"><div class="quest-name">${safeText(q.name)}</div><div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"")}</div></div>
-      <span class="xp">+${q.xp}</span>
-    </div>`
-  ).join("");
-  const done=state.quests.filter(q=>q.frequency==="daily"&&isDoneToday(q)).length;
-  const total=state.quests.filter(q=>q.frequency==="daily").length;
+  }).join("");
+
+  const done=daily.filter(isDoneToday).length;
+  const total=daily.length;
+
   document.getElementById("dailyProgress").textContent=done+" / "+total;
   document.getElementById("dailyBar").style.width=(total?done/total*100:0)+"%";
 }
@@ -614,6 +735,7 @@ function renderAchievements(){
     ["pillar","Eight Pillars","Earn XP in all eight pillars.",Object.values(state.pillars).every(p=>p.xp>0)],
     ["xp1000","Experience Seeker","Earn 1,000 total XP.",state.totalXP>=1000]
   ];
+
   achievements.forEach(a=>{
     if(a[3]&&!state.achievements.includes(a[0])){
       state.achievements.push(a[0]);
@@ -621,6 +743,7 @@ function renderAchievements(){
       save();
     }
   });
+
   document.getElementById("achievementList").innerHTML=achievements.map(a=>
     `<div class="quest">
       <div style="font-size:23px">${a[3]?"🏆":"◇"}</div>
@@ -630,7 +753,10 @@ function renderAchievements(){
   ).join("");
 }
 
-function checkAchievements(){renderAchievements()}
+function checkAchievements(){
+  if(isBoardingMode())return;
+  renderAchievements();
+}
 
 function renderDashboard(){
   document.getElementById("welcomeName").textContent=state.name;
@@ -639,6 +765,7 @@ function renderDashboard(){
   document.getElementById("xpDisplay").textContent=state.totalXP.toLocaleString();
   document.getElementById("streakDisplay").textContent=state.streak;
   document.getElementById("completedDisplay").textContent=totalCompletions();
+
   const required=state.level*100;
   document.getElementById("levelProgressText").textContent=state.xp+" / "+required+" XP";
   document.getElementById("levelProgress").style.width=Math.min(100,state.xp/required*100)+"%";
@@ -653,56 +780,134 @@ function renderSchedule(){
   document.getElementById("userName").value=state.name;
 }
 
+function updateModeDisplay(){
+  const boarding=isBoardingMode();
+  const overlay=document.getElementById("boardingOverlay");
+  const nav=document.getElementById("mainNav");
+
+  overlay.classList.toggle("active",boarding);
+  nav.style.display=boarding?"none":"flex";
+
+  document.getElementById("headerStatus").textContent=
+    boarding?"● SCHOOL MODE · PAUSED":"● HOLIDAY MODE · ONLINE";
+
+  document.getElementById("modeLabel").textContent=
+    boarding?"BOARDING SCHOOL MODE":"HOLIDAY MODE";
+
+  document.getElementById("modeStatus").textContent=
+    boarding?"PAUSED":"ACTIVE";
+
+  document.getElementById("modeDescription").textContent=
+    boarding
+    ?"Your Monarch system is paused. Your progress is preserved."
+    :"All Monarch features are running normally.";
+
+  document.getElementById("boardingModeButton").textContent=
+    boarding?"RETURN TO HOLIDAY MODE":"ACTIVATE BOARDING SCHOOL MODE";
+
+  document.getElementById("boardingModeButton").onclick=
+    boarding?switchToHoliday:switchToBoarding;
+}
+
 function renderAll(){
   renderDashboard();
   renderPillars();
   renderQuests();
   renderAchievements();
   renderSchedule();
+  updateModeDisplay();
+}
+
+function switchToBoarding(){
+  if(isBoardingMode())return;
+
+  if(!confirm(
+    "Activate Boarding School Mode?\n\n"+
+    "Your quests, XP, reminders and routines will pause. "+
+    "Your progress will be preserved."
+  ))return;
+
+  state.mode="boarding";
+  save();
+  updateModeDisplay();
+  toast("Boarding School Mode activated.");
+}
+
+function switchToHoliday(){
+  if(!isBoardingMode())return;
+
+  if(!confirm("Reactivate CIPHER MONARCH and resume your progress?"))return;
+
+  state.mode="holiday";
+  save();
+
+  prepareDailyQuests();
+  renderAll();
+  toast("Holiday Mode activated. Welcome back.");
 }
 
 function saveName(){
+  if(isBoardingMode())return;
+
   const name=document.getElementById("userName").value.trim();
   if(!name)return toast("Enter a name first.");
+
   state.name=name;
-  save();renderAll();toast("Identity updated.");
+  save();
+  renderAll();
+  toast("Identity updated.");
 }
 
 function saveSchedule(){
+  if(isBoardingMode())return;
+
   state.schedule={
     wake:document.getElementById("wakeTime").value||"07:00",
     bed:document.getElementById("bedTime").value||"23:00",
     chore:document.getElementById("choreTime").value||"17:00",
     social:document.getElementById("socialTime").value||"16:00"
   };
+
   save();
   toast("Routine schedule saved.");
 }
 
 async function enableNotifications(){
+  if(isBoardingMode())return;
+
   if(!("Notification" in window)){
     toast("This browser does not support notifications.");
     return;
   }
+
   try{
     const permission=await Notification.requestPermission();
     document.getElementById("notificationStatus").textContent=
-      permission==="granted"?"Notifications permitted. Keep the app active for local scheduled reminders.":"Notifications are not permitted.";
+      permission==="granted"
+      ?"Notifications permitted. Keep the app active for local scheduled reminders."
+      :"Notifications are not permitted.";
+
     toast(permission==="granted"?"Notification permission granted.":"Permission not granted.");
-  }catch(e){toast("Notification permission could not be requested.");}
+  }catch(e){
+    toast("Notification permission could not be requested.");
+  }
 }
 
 function checkReminders(){
+  if(isBoardingMode())return;
   if(!("Notification" in window)||Notification.permission!=="granted")return;
+
   const now=new Date();
   const current=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
   const key=today();
+
   const reminders=[
-    ["wake","Wake-up protocol","Good morning. Your 07:00 morning mission is ready."],
+    ["wake","Wake-up protocol","Good morning. Your morning mission is ready."],
     ["bed","Bedtime protocol","It is time to wind down and prepare for tomorrow."],
     ["chore","Household mission","Check your household mission."],
     ["social","Social development","Time for your social development mission."]
   ];
+
   reminders.forEach(([id,title,body])=>{
     if(current===state.schedule[id]&&state.reminderDates[id]!==key){
       state.reminderDates[id]=key;
@@ -716,34 +921,53 @@ function exportBackup(){
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url;a.download="cipher-monarch-backup.json";a.click();
+  a.href=url;
+  a.download="cipher-monarch-backup.json";
+  a.click();
   URL.revokeObjectURL(url);
   toast("Backup exported.");
 }
 
 function importBackup(){
+  if(isBoardingMode())return;
+
   const file=document.getElementById("importFile").files[0];
   if(!file)return toast("Choose a backup file first.");
+
   const reader=new FileReader();
+
   reader.onload=()=>{
     try{
       const data=JSON.parse(reader.result);
-      if(!data.pillars||!data.quests||typeof data.totalXP!=="number")throw new Error("Invalid backup");
+
+      if(!data.pillars||!data.quests||typeof data.totalXP!=="number"){
+        throw new Error("Invalid backup");
+      }
+
       if(!confirm("Replace current progress with this backup?"))return;
+
       state={
         ...freshState(),...data,
+        mode:data.mode==="boarding"?"boarding":"holiday",
         pillars:{...PILLARS,...data.pillars},
         schedule:{...freshState().schedule,...(data.schedule||{})}
       };
-      save();renderAll();toast("Backup restored.");
-    }catch(e){toast("Invalid backup file.");}
+
+      save();
+      renderAll();
+      toast("Backup restored.");
+    }catch(e){
+      toast("Invalid backup file.");
+    }
   };
+
   reader.readAsText(file);
 }
 
 function resetSystem(){
   if(!confirm("This will erase your Monarch progress. Have you exported a backup?"))return;
   if(!confirm("Confirm permanent reset?"))return;
+
   localStorage.removeItem(STORAGE_KEY);
   location.reload();
 }
@@ -755,21 +979,29 @@ function checkAppStatus(){
 }
 
 function initialize(){
-  prepareDailyQuests();
+  if(!isBoardingMode()){
+    prepareDailyQuests();
+  }
+
+  document.getElementById("questPillar").innerHTML=
+    Object.entries(PILLARS).map(([id,p])=>
+      `<option value="${id}">${safeText(p.name)}</option>`
+    ).join("");
+
+  document.getElementById("questForm").addEventListener("submit",createQuest);
+
   renderAll();
+
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("./sw.js")
       .then(()=>console.log("CIPHER MONARCH service worker registered."))
       .catch(error=>console.error("Service worker registration failed:",error));
   }
+
   setInterval(checkReminders,15000);
+
   console.log("CIPHER MONARCH 2027 initialized.");
 }
-
-document.getElementById("questForm").addEventListener("submit",createQuest);
-document.getElementById("questPillar").innerHTML=Object.entries(PILLARS).map(([id,p])=>
-  `<option value="${id}">${safeText(p.name)}</option>`
-).join("");
 
 initialize();
 </script>
