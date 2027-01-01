@@ -14,249 +14,125 @@
 
 <style>
 :root{
-  --bg:#07111f;
-  --panel:#0d1b2b;
-  --line:#203951;
-  --cyan:#42d9ff;
-  --blue:#168bff;
-  --purple:#9875ff;
-  --green:#45dda0;
-  --gold:#ffc66d;
-  --red:#ff6b7e;
-  --text:#edf7ff;
-  --muted:#8ba2b8;
-  --radius:17px;
+  --bg:#07111f;--panel:#0d1b2b;--line:#203951;
+  --cyan:#42d9ff;--blue:#168bff;--purple:#9875ff;
+  --green:#45dda0;--gold:#ffc66d;--red:#ff6b7e;
+  --text:#edf7ff;--muted:#8ba2b8;--radius:17px;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   background:radial-gradient(ellipse at 50% -20%,#193b5b,transparent 55%),var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-  min-height:100vh;
-  padding-bottom:85px;
+  color:var(--text);font-family:Inter,Arial,sans-serif;
+  min-height:100vh;padding-bottom:85px;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 18px;
-  background:#07111fee;
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(15px);
+  position:sticky;top:0;z-index:20;display:flex;
+  justify-content:space-between;align-items:center;
+  padding:15px 18px;background:#07111fee;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(15px);
 }
 .logo{font-weight:900;letter-spacing:2px;color:var(--cyan)}
 .header-right{font-size:11px;color:var(--green)}
 main{width:min(900px,100%);margin:auto;padding:20px 15px}
 .page{display:none;animation:fade .2s ease}
 .page.active{display:block}
-@keyframes fade{
-  from{opacity:0;transform:translateY(5px)}
-  to{opacity:1;transform:none}
-}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:25px;margin-bottom:7px}
 h2{font-size:19px}
 h3{font-size:14px}
 .muted{color:var(--muted)}
 .small{font-size:11px}
-.eyebrow{
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:800;
-}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}
 .card{
   background:linear-gradient(145deg,#11253a,#0b1726);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:17px;
-  margin-bottom:13px;
-  min-width:0;
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:17px;margin-bottom:13px;min-width:0;
 }
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:11px;
-}
-.metric{
-  font-size:27px;
-  font-weight:900;
-  margin:8px 0;
-  color:var(--cyan);
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.metric{font-size:27px;font-weight:900;margin:8px 0;color:var(--cyan)}
 .metric.gold{color:var(--gold)}
 .metric.green{color:var(--green)}
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.progress{
-  height:8px;
-  border-radius:20px;
-  background:#1c3045;
-  overflow:hidden;
-  margin:10px 0;
-}
-.progress>div{
-  height:100%;
-  background:linear-gradient(90deg,var(--blue),var(--cyan));
-  border-radius:20px;
-}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{height:8px;border-radius:20px;background:#1c3045;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
 .btn{
-  background:#142b42;
-  color:var(--text);
-  border:1px solid var(--line);
-  padding:11px 13px;
-  border-radius:10px;
-  font-size:12px;
+  background:#142b42;color:var(--text);border:1px solid var(--line);
+  padding:11px 13px;border-radius:10px;font-size:12px;
 }
-.btn.primary{
-  background:linear-gradient(110deg,#12648a,#1748a2);
-  border-color:var(--cyan);
-}
+.btn.primary{background:linear-gradient(110deg,#12648a,#1748a2);border-color:var(--cyan)}
 .btn.green{border-color:#23674e;color:var(--green)}
 .btn.danger{border-color:#713344;color:var(--red)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .input{
-  width:100%;
-  background:#081523;
-  color:var(--text);
-  border:1px solid var(--line);
-  padding:12px;
-  border-radius:9px;
-  margin:7px 0 13px;
+  width:100%;background:#081523;color:var(--text);
+  border:1px solid var(--line);padding:12px;
+  border-radius:9px;margin:7px 0 13px;
 }
 label{font-size:11px;color:var(--muted)}
-.quest{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-}
+.quest{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
 .quest:last-child{border-bottom:0}
 .quest-info{flex:1;min-width:0}
-.quest-name{
-  font-weight:700;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
+.quest-name{font-weight:700;font-size:13px;overflow-wrap:anywhere}
 .quest-meta{font-size:10px;color:var(--muted);margin-top:5px}
-.quest.done .quest-name{
-  text-decoration:line-through;
-  color:var(--muted);
-}
+.quest.done .quest-name{text-decoration:line-through;color:var(--muted)}
 .xp{color:var(--cyan);font-size:11px;white-space:nowrap}
 .pillar{padding:13px 0;border-bottom:1px solid var(--line)}
 .pillar:last-child{border:0}
 .pillar-title{font-size:13px;font-weight:800}
 .rank{font-size:12px;color:var(--gold);font-weight:900}
 .nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:30;
-  background:#081421f5;
-  border-top:1px solid var(--line);
-  display:flex;
-  justify-content:space-around;
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:#081421f5;border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;
   padding:9px 3px max(9px,env(safe-area-inset-bottom));
-  backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);overflow-x:auto;
 }
 .nav button{
-  background:none;
-  border:0;
-  color:var(--muted);
-  font-size:10px;
-  padding:7px 5px;
-  min-width:0;
+  background:none;border:0;color:var(--muted);font-size:9px;
+  padding:7px 4px;min-width:0;flex:1;white-space:nowrap;
 }
 .nav button.active{color:var(--cyan)}
 .nav span{display:block;font-size:18px;margin-bottom:3px}
 .empty{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 .notice{
-  padding:12px;
-  border:1px solid #27516c;
-  border-radius:10px;
-  background:#10283b;
-  color:#bcecff;
-  font-size:11px;
-  line-height:1.6;
+  padding:12px;border:1px solid #27516c;border-radius:10px;
+  background:#10283b;color:#bcecff;font-size:11px;line-height:1.6;
 }
 .toast{
-  position:fixed;
-  bottom:90px;
-  left:50%;
-  transform:translate(-50%,150px);
-  background:#12314a;
-  border:1px solid var(--cyan);
-  padding:13px 18px;
-  border-radius:12px;
-  z-index:120;
-  font-size:12px;
-  transition:.25s;
-  max-width:90%;
-  text-align:center;
+  position:fixed;bottom:90px;left:50%;transform:translate(-50%,150px);
+  background:#12314a;border:1px solid var(--cyan);padding:13px 18px;
+  border-radius:12px;z-index:120;font-size:12px;transition:.25s;
+  max-width:90%;text-align:center;
 }
 .toast.show{transform:translate(-50%,0)}
 .complete-btn{
-  background:linear-gradient(110deg,#12648a,#1748a2);
-  color:white;
-  border:1px solid var(--cyan);
-  padding:9px 12px;
-  border-radius:9px;
-  font-size:10px;
-  font-weight:800;
-  white-space:nowrap;
+  background:linear-gradient(110deg,#12648a,#1748a2);color:white;
+  border:1px solid var(--cyan);padding:9px 12px;border-radius:9px;
+  font-size:10px;font-weight:800;white-space:nowrap;
 }
 .complete-btn:disabled{
-  background:#183a32;
-  border-color:#23674e;
-  color:var(--green);
-  opacity:1;
-  cursor:default;
+  background:#183a32;border-color:#23674e;color:var(--green);
+  opacity:1;cursor:default;
 }
-
-/* Boarding School Mode */
 .mode-control-button{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  width:100%!important;
-  min-height:52px!important;
-  margin-top:16px!important;
-  padding:15px!important;
-  position:relative;
-  z-index:5;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;min-height:52px!important;margin-top:16px!important;
+  padding:15px!important;position:relative;z-index:5;
   background:linear-gradient(110deg,#087ca5,#1748a2)!important;
-  border:2px solid var(--cyan)!important;
-  border-radius:12px!important;
-  color:#fff!important;
-  font-size:12px!important;
-  font-weight:900!important;
-  letter-spacing:1px;
-  text-align:center;
+  border:2px solid var(--cyan)!important;border-radius:12px!important;
+  color:#fff!important;font-size:12px!important;font-weight:900!important;
+  letter-spacing:1px;text-align:center;
 }
 .mode-control-button:active{transform:scale(.98)}
 .mode-overlay{
-  position:fixed;
-  inset:0;
-  z-index:100;
+  position:fixed;inset:0;z-index:100;
   background:radial-gradient(ellipse at 50% 0%,#193b5b,transparent 55%),#07111f;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  text-align:center;
+  display:none;align-items:center;justify-content:center;
+  padding:25px;text-align:center;
 }
 .mode-overlay.active{display:flex}
 .mode-box{width:min(430px,100%)}
@@ -264,15 +140,54 @@ label{font-size:11px;color:var(--muted)}
 .mode-title{font-size:27px;font-weight:900;letter-spacing:2px}
 .mode-description{color:var(--muted);font-size:13px;line-height:1.8}
 
+/* Focus mode */
+.focus-clock{
+  font-size:clamp(48px,13vw,76px);font-weight:900;
+  letter-spacing:2px;text-align:center;color:var(--cyan);
+  font-variant-numeric:tabular-nums;margin:22px 0;
+}
+.focus-actions{display:flex;gap:8px;flex-wrap:wrap}
+.focus-actions button{flex:1;min-width:110px}
+.focus-active-banner{
+  border:1px solid var(--cyan);background:#10283b;
+  border-radius:12px;padding:13px;text-align:center;
+}
+.camera-preview{
+  width:100%;max-height:280px;object-fit:cover;
+  background:#030a12;border:1px solid var(--line);
+  border-radius:12px;display:none;margin:12px 0;
+}
+.challenge-target{
+  width:100%;min-height:60px;border:1px solid var(--cyan);
+  background:#10283b;color:var(--text);border-radius:12px;
+  font-size:15px;font-weight:800;margin:7px 0;
+}
+.wake-status{
+  padding:14px;border-radius:12px;background:#10283b;
+  border:1px solid var(--line);font-size:12px;line-height:1.6;
+}
+.bed-overlay{
+  position:fixed;inset:0;z-index:90;background:#07111f;
+  display:none;align-items:center;justify-content:center;
+  padding:25px;text-align:center;
+}
+.bed-overlay.active{display:flex}
+body.focus-screen header,body.focus-screen main,body.focus-screen nav{
+  display:none!important;
+}
+body.focus-screen{padding:0}
+.focus-screen-overlay{
+  position:fixed;inset:0;z-index:80;background:#07111f;
+  display:none;align-items:center;justify-content:center;
+  padding:25px;text-align:center;
+}
+.focus-screen-overlay.active{display:flex}
 @media(min-width:650px){
   main{padding:30px 22px}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .nav{
-    left:50%;
-    right:auto;
-    transform:translateX(-50%);
-    width:min(650px,100%);
-    border:1px solid var(--line);
+    left:50%;right:auto;transform:translateX(-50%);
+    width:min(850px,100%);border:1px solid var(--line);
     border-radius:18px 18px 0 0;
   }
 }
@@ -286,229 +201,189 @@ label{font-size:11px;color:var(--muted)}
 </header>
 
 <main>
-
 <section class="page active" id="dashboard">
   <div class="eyebrow">MONARCH PROTOCOL · 2027</div>
   <h1>Welcome back, <span id="welcomeName">Cipher</span>.</h1>
   <p class="muted small">Build consistency. Develop capability. Earn your rank.</p>
-
   <div class="grid">
-    <div class="card">
-      <div class="muted small">MONARCH LEVEL</div>
-      <div class="metric" id="levelDisplay">1</div>
-      <div class="small muted" id="rankDisplay">E RANK</div>
-    </div>
-    <div class="card">
-      <div class="muted small">TOTAL EXPERIENCE</div>
-      <div class="metric" id="xpDisplay">0</div>
-      <div class="small muted">Lifetime XP</div>
-    </div>
-    <div class="card">
-      <div class="muted small">CURRENT STREAK</div>
-      <div class="metric gold" id="streakDisplay">0</div>
-      <div class="small muted">Consistent days</div>
-    </div>
-    <div class="card">
-      <div class="muted small">MISSIONS COMPLETED</div>
-      <div class="metric green" id="completedDisplay">0</div>
-      <div class="small muted">Total completions</div>
-    </div>
+    <div class="card"><div class="muted small">MONARCH LEVEL</div><div class="metric" id="levelDisplay">1</div><div class="small muted" id="rankDisplay">E RANK</div></div>
+    <div class="card"><div class="muted small">TOTAL EXPERIENCE</div><div class="metric" id="xpDisplay">0</div><div class="small muted">Lifetime XP</div></div>
+    <div class="card"><div class="muted small">CURRENT STREAK</div><div class="metric gold" id="streakDisplay">0</div><div class="small muted">Consistent days</div></div>
+    <div class="card"><div class="muted small">MISSIONS COMPLETED</div><div class="metric green" id="completedDisplay">0</div><div class="small muted">Total completions</div></div>
   </div>
-
   <div class="card">
-    <div class="row">
-      <strong>MONARCH PROGRESSION</strong>
-      <span class="xp small" id="levelProgressText">0 / 100 XP</span>
-    </div>
+    <div class="row"><strong>MONARCH PROGRESSION</strong><span class="xp small" id="levelProgressText">0 / 100 XP</span></div>
     <div class="progress"><div id="levelProgress" style="width:0%"></div></div>
     <div class="small muted" id="nextLevelText">100 XP to next level</div>
   </div>
-
   <div class="card">
-    <div class="row">
-      <h3>DAILY MISSIONS</h3>
-      <span class="small xp" id="dailyProgress">0 / 8</span>
-    </div>
+    <div class="row"><h3>DAILY MISSIONS</h3><span class="small xp" id="dailyProgress">0 / 8</span></div>
     <div class="progress"><div id="dailyBar" style="width:0%"></div></div>
     <div id="dashboardQuests"></div>
     <button class="btn primary" onclick="showPage('quests')">VIEW ALL MISSIONS →</button>
   </div>
-
+  <div class="card"><h3>YOUR EIGHT PILLARS</h3><div id="dashboardPillars"></div></div>
   <div class="card">
-    <h3>YOUR EIGHT PILLARS</h3>
-    <div id="dashboardPillars"></div>
+    <div class="row"><h3>FOCUS RECORD</h3><span class="rank" id="focusRecord">0 sessions</span></div>
+    <div class="metric" id="focusMinutesTotal">0 min</div>
+    <p class="small muted">Total completed focus time.</p>
+    <button class="btn primary" onclick="showPage('focus')">START FOCUS SESSION →</button>
   </div>
-
-  <div class="notice">
-    Your progress is saved on this device. Export a backup before changing browsers or clearing website data.
-  </div>
+  <div class="notice">Your progress is saved on this device. Export a backup before changing browsers or clearing website data.</div>
 </section>
 
 <section class="page" id="pillars">
-  <div class="eyebrow">CHARACTER DEVELOPMENT</div>
-  <h1>Eight Pillars</h1>
+  <div class="eyebrow">CHARACTER DEVELOPMENT</div><h1>Eight Pillars</h1>
   <p class="muted small">Develop useful abilities through real-world practice.</p>
   <div class="card" id="pillarList"></div>
 </section>
 
 <section class="page" id="quests">
-  <div class="eyebrow">MISSION CONTROL</div>
-  <h1>Daily Missions</h1>
+  <div class="eyebrow">MISSION CONTROL</div><h1>Daily Missions</h1>
   <p class="muted small">Complete a mission to earn experience in its pillar.</p>
-
   <div class="card">
     <h3>CREATE A MISSION</h3>
     <form id="questForm">
       <label for="questName">Mission name</label>
       <input class="input" id="questName" maxlength="90" placeholder="Example: Complete a study session" required>
-
       <label for="questPillar">Development pillar</label>
       <select class="input" id="questPillar"></select>
-
       <label for="questReward">XP reward</label>
       <select class="input" id="questReward">
-        <option value="10">10 XP · Small</option>
-        <option value="20" selected>20 XP · Normal</option>
-        <option value="35">35 XP · Challenging</option>
-        <option value="50">50 XP · Major</option>
+        <option value="10">10 XP · Small</option><option value="20" selected>20 XP · Normal</option>
+        <option value="35">35 XP · Challenging</option><option value="50">50 XP · Major</option>
       </select>
-
       <label for="questFrequency">Frequency</label>
-      <select class="input" id="questFrequency">
-        <option value="once">One-time mission</option>
-        <option value="daily">Repeat daily</option>
-      </select>
-
+      <select class="input" id="questFrequency"><option value="once">One-time mission</option><option value="daily">Repeat daily</option></select>
       <button class="btn primary" type="submit">＋ CREATE MISSION</button>
     </form>
   </div>
+  <div class="card"><div class="row"><h3>YOUR MISSIONS</h3><span class="small muted" id="questCount"></span></div><div id="questList"></div></div>
+</section>
 
+<section class="page" id="focus">
+  <div class="eyebrow">ATTENTION CONTROL</div>
+  <h1>Focus Mode</h1>
+  <p class="muted small">Set a target and work on one task at a time.</p>
   <div class="card">
-    <div class="row">
-      <h3>YOUR MISSIONS</h3>
-      <span class="small muted" id="questCount"></span>
+    <div class="row"><h3>SESSION CONFIGURATION</h3><span class="rank">FOCUS PROTOCOL</span></div>
+    <label for="focusDuration">Session length</label>
+    <select class="input" id="focusDuration">
+      <option value="15">15 minutes</option>
+      <option value="25" selected>25 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="45">45 minutes</option>
+      <option value="60">60 minutes</option>
+    </select>
+    <label for="focusTask">What are you working on?</label>
+    <input class="input" id="focusTask" maxlength="80" placeholder="Example: Study mathematics">
+    <div class="focus-clock" id="focusClock">25:00</div>
+    <div class="progress"><div id="focusBar" style="width:0%"></div></div>
+    <div class="focus-actions">
+      <button class="btn primary" id="focusStartButton" onclick="startFocus()">START</button>
+      <button class="btn" id="focusPauseButton" onclick="pauseFocus()" disabled>PAUSE</button>
+      <button class="btn danger" onclick="endFocus()">END</button>
     </div>
-    <div id="questList"></div>
+    <p class="small muted" id="focusStatus">Your focus session is ready.</p>
+  </div>
+  <div class="card">
+    <h3>FOCUS RULES</h3>
+    <div class="notice">
+      1. Choose one task.<br>
+      2. Put unnecessary notifications away.<br>
+      3. Work until the timer ends.<br>
+      4. Take a reasonable break afterwards.
+    </div>
+    <p class="small muted">This mode changes the CIPHER MONARCH screen only. It cannot lock other apps or prevent you from leaving the browser.</p>
+  </div>
+  <div class="card">
+    <h3>YOUR FOCUS HISTORY</h3>
+    <div id="focusHistory" class="small muted">No completed sessions yet.</div>
+  </div>
+</section>
+
+<section class="page" id="wake">
+  <div class="eyebrow">MORNING PROTOCOL</div>
+  <h1>Wake-up Challenge</h1>
+  <p class="muted small">A simple morning check-in to help you start the day intentionally.</p>
+  <div class="card">
+    <div class="row"><h3>DAILY CHECK-IN</h3><span class="rank" id="wakeDateStatus">NOT VERIFIED</span></div>
+    <div class="metric" id="wakeClock">--:--</div>
+    <div class="wake-status" id="wakeStatus">Complete the challenge to confirm your morning check-in.</div>
+    <h3 style="margin-top:18px">STEP 1 · OPTIONAL CAMERA CHECK</h3>
+    <p class="small muted">You can use the front camera preview to check in. The app does not record or store images.</p>
+    <button class="btn" onclick="startCamera()">OPEN CAMERA PREVIEW</button>
+    <video id="cameraPreview" class="camera-preview" autoplay muted playsinline></video>
+    <button class="btn" onclick="stopCamera()">CLOSE CAMERA</button>
+    <h3 style="margin-top:18px">STEP 2 · MORNING INTERACTION</h3>
+    <p class="small muted">Tap the button below to confirm that you are up and ready.</p>
+    <button class="challenge-target" onclick="completeWakeChallenge()">I'M UP — COMPLETE CHECK-IN</button>
+    <p class="small muted">This is a self-check, not biometric proof of wakefulness. Camera permission is optional.</p>
+  </div>
+  <div class="card">
+    <h3>MORNING ROUTINE</h3>
+    <p class="small muted">Get out of bed, drink some water, wash up, and prepare for the day at a comfortable pace.</p>
+    <div class="notice">Your morning check-in is stored locally on this device. It does not send camera data anywhere.</div>
   </div>
 </section>
 
 <section class="page" id="missions">
-  <div class="eyebrow">DAILY OPERATIONS</div>
-  <h1>Routine Protocol</h1>
+  <div class="eyebrow">DAILY OPERATIONS</div><h1>Routine Protocol</h1>
   <p class="muted small">Your initial schedule and reminders.</p>
-
   <div class="card">
-    <h3>WAKE-UP PROTOCOL</h3>
-    <div class="row">
-      <div>
-        <div class="metric">07:00</div>
-        <div class="small muted">Morning start</div>
-      </div>
-      <span class="rank">MORNING</span>
-    </div>
+    <h3>WAKE-UP PROTOCOL</h3><div class="row"><div><div class="metric">07:00</div><div class="small muted">Morning start</div></div><span class="rank">MORNING</span></div>
     <p class="small muted">Get up, prepare for the day and confirm your morning mission.</p>
+    <button class="btn primary" onclick="showPage('wake')">OPEN WAKE-UP CHALLENGE</button>
   </div>
-
   <div class="card">
-    <h3>BEDTIME PROTOCOL</h3>
-    <div class="row">
-      <div>
-        <div class="metric" style="color:var(--purple)">23:00</div>
-        <div class="small muted">Night routine begins</div>
-      </div>
-      <span class="rank">NIGHT</span>
-    </div>
+    <h3>BEDTIME PROTOCOL</h3><div class="row"><div><div class="metric" style="color:var(--purple)">23:00</div><div class="small muted">Night routine begins</div></div><span class="rank">NIGHT</span></div>
     <p class="small muted">Put away distractions, prepare for tomorrow and begin winding down.</p>
   </div>
-
   <div class="card">
     <h3>REMINDER SETTINGS</h3>
-    <label for="wakeTime">Wake-up reminder</label>
-    <input class="input" type="time" id="wakeTime" value="07:00">
-
-    <label for="bedTime">Bedtime reminder</label>
-    <input class="input" type="time" id="bedTime" value="23:00">
-
-    <label for="choreTime">Household reminder</label>
-    <input class="input" type="time" id="choreTime" value="17:00">
-
-    <label for="socialTime">Social mission reminder</label>
-    <input class="input" type="time" id="socialTime" value="16:00">
-
+    <label for="wakeTime">Wake-up reminder</label><input class="input" type="time" id="wakeTime" value="07:00">
+    <label for="bedTime">Bedtime reminder</label><input class="input" type="time" id="bedTime" value="23:00">
+    <label for="choreTime">Household reminder</label><input class="input" type="time" id="choreTime" value="17:00">
+    <label for="socialTime">Social mission reminder</label><input class="input" type="time" id="socialTime" value="16:00">
     <button class="btn primary" onclick="saveSchedule()">SAVE SCHEDULE</button>
     <button class="btn" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button>
     <p class="small muted" id="notificationStatus">Notification permission has not been requested.</p>
   </div>
-
-  <div class="notice">
-    Browser reminders can work while this app is open. Reliable reminders after Android closes or suspends the app require a push-notification service. This version does not provide a guaranteed alarm.
-  </div>
+  <div class="notice">Browser reminders work only while the app is active. Reliable background notifications need a push-notification service. This is not a guaranteed alarm.</div>
 </section>
 
 <section class="page" id="achievements">
-  <div class="eyebrow">RECOGNITION</div>
-  <h1>Achievements</h1>
-  <div class="card" id="achievementList"></div>
+  <div class="eyebrow">RECOGNITION</div><h1>Achievements</h1><div class="card" id="achievementList"></div>
 </section>
 
 <section class="page" id="settings">
-  <div class="eyebrow">SYSTEM CONFIGURATION</div>
-  <h1>Settings</h1>
-
-  <!-- BOARDING SCHOOL MODE CONTROL -->
+  <div class="eyebrow">SYSTEM CONFIGURATION</div><h1>Settings</h1>
   <div class="card" id="systemModeCard">
-    <div class="eyebrow">SYSTEM MODE CONTROL</div>
-    <h3>OPERATING MODE</h3>
-
-    <div class="row">
-      <strong id="modeLabel">HOLIDAY MODE</strong>
-      <span class="rank" id="modeStatus">ACTIVE</span>
-    </div>
-
-    <p class="small muted" id="modeDescription">
-      All Monarch features are running normally.
-    </p>
-
-    <button
-      type="button"
-      class="mode-control-button"
-      id="boardingModeButton"
-      onclick="switchToBoarding()">
-      ACTIVATE BOARDING SCHOOL MODE
-    </button>
+    <div class="eyebrow">SYSTEM MODE CONTROL</div><h3>OPERATING MODE</h3>
+    <div class="row"><strong id="modeLabel">HOLIDAY MODE</strong><span class="rank" id="modeStatus">ACTIVE</span></div>
+    <p class="small muted" id="modeDescription">All Monarch features are running normally.</p>
+    <button type="button" class="mode-control-button" id="boardingModeButton" onclick="switchToBoarding()">ACTIVATE BOARDING SCHOOL MODE</button>
   </div>
-
   <div class="card">
-    <h3>MONARCH IDENTITY</h3>
-    <label for="userName">Your display name</label>
+    <h3>MONARCH IDENTITY</h3><label for="userName">Your display name</label>
     <input class="input" id="userName" maxlength="30">
     <button class="btn primary" onclick="saveName()">SAVE NAME</button>
   </div>
-
   <div class="card">
-    <h3>DATA MANAGEMENT</h3>
-    <p class="small muted">Keep a backup of your progress.</p>
+    <h3>DATA MANAGEMENT</h3><p class="small muted">Keep a backup of your progress.</p>
     <button class="btn primary" onclick="exportBackup()">EXPORT BACKUP</button>
-
     <label for="importFile">Restore a previous backup</label>
     <input class="input" type="file" id="importFile" accept=".json,application/json">
     <button class="btn" onclick="importBackup()">IMPORT BACKUP</button>
   </div>
-
   <div class="card">
     <h3>APPLICATION</h3>
-    <p class="small muted">
-      Install CIPHER MONARCH using Chrome's menu and Add to Home screen or Install app, when available.
-    </p>
+    <p class="small muted">Install CIPHER MONARCH using Chrome's menu and Add to Home screen or Install app, when available.</p>
     <button class="btn" onclick="checkAppStatus()">CHECK PWA STATUS</button>
     <p class="small muted" id="appStatus"></p>
   </div>
-
   <div class="card">
-    <h3>DANGER ZONE</h3>
-    <p class="small muted">
-      This permanently clears the saved Monarch progress on this website and device.
-    </p>
+    <h3>DANGER ZONE</h3><p class="small muted">This permanently clears the saved Monarch progress on this website and device.</p>
     <button class="btn danger" onclick="resetSystem()">RESET SYSTEM</button>
   </div>
 </section>
@@ -518,22 +393,37 @@ label{font-size:11px;color:var(--muted)}
   <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
   <button data-page="pillars" onclick="showPage('pillars')"><span>◈</span>Pillars</button>
   <button data-page="quests" onclick="showPage('quests')"><span>⚔</span>Quests</button>
+  <button data-page="focus" onclick="showPage('focus')"><span>◉</span>Focus</button>
+  <button data-page="wake" onclick="showPage('wake')"><span>☀</span>Wake</button>
   <button data-page="missions" onclick="showPage('missions')"><span>◷</span>Routine</button>
   <button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button>
 </nav>
 
 <div class="mode-overlay" id="boardingOverlay">
   <div class="mode-box">
-    <div class="mode-symbol">♛</div>
-    <div class="eyebrow">CIPHER MONARCH · SYSTEM PAUSED</div>
+    <div class="mode-symbol">♛</div><div class="eyebrow">CIPHER MONARCH · SYSTEM PAUSED</div>
     <div class="mode-title">BOARDING SCHOOL MODE</div>
-    <p class="mode-description">
-      Your Monarch system is currently paused.<br>
-      Your XP, achievements, missions and progress are preserved.
-    </p>
-    <button class="btn primary" onclick="switchToHoliday()">
-      RETURN TO HOLIDAY MODE
-    </button>
+    <p class="mode-description">Your Monarch system is currently paused.<br>Your XP, achievements, missions and progress are preserved.</p>
+    <button class="btn primary" onclick="switchToHoliday()">RETURN TO HOLIDAY MODE</button>
+  </div>
+</div>
+
+<div class="bed-overlay" id="bedOverlay">
+  <div class="mode-box">
+    <div class="mode-symbol">☾</div><div class="eyebrow">NIGHT PROTOCOL</div>
+    <div class="mode-title">TIME TO WIND DOWN</div>
+    <p class="mode-description">Put away distractions, prepare for tomorrow and give yourself time to rest.</p>
+    <button class="btn primary" onclick="closeBedOverlay()">CLOSE REMINDER</button>
+  </div>
+</div>
+
+<div class="focus-screen-overlay" id="focusScreenOverlay">
+  <div class="mode-box">
+    <div class="eyebrow">CIPHER MONARCH · FOCUS ACTIVE</div>
+    <div class="mode-title">STAY ON TASK</div>
+    <div class="focus-clock" id="focusScreenClock">25:00</div>
+    <p class="mode-description" id="focusScreenTask">One task. One session.</p>
+    <button class="btn primary" onclick="leaveFocusScreen()">RETURN TO FOCUS CONTROLS</button>
   </div>
 </div>
 
@@ -542,10 +432,10 @@ label{font-size:11px;color:var(--muted)}
 <script>
 "use strict";
 
-const STORAGE_KEY = "cipher_monarch_2027_v1";
-const OLD_KEY = "cipher_system_v5";
+const STORAGE_KEY="cipher_monarch_2027_v1";
+const OLD_KEY="cipher_system_v5";
 
-const PILLARS = {
+const PILLARS={
   INT:{name:"Intelligence",desc:"Learning, critical thinking and problem-solving.",xp:0},
   FIN:{name:"Financial",desc:"Financial literacy, business and responsible planning.",xp:0},
   PHY:{name:"Physical",desc:"Healthy movement, strength, coordination and recovery.",xp:0},
@@ -556,7 +446,7 @@ const PILLARS = {
   HYG:{name:"Hygiene",desc:"Personal care, cleanliness and healthy routines.",xp:0}
 };
 
-const DEFAULT_QUESTS = [
+const DEFAULT_QUESTS=[
   ["Complete a learning session","INT",20],
   ["Practise financial literacy","FIN",15],
   ["Complete healthy physical activity","PHY",20],
@@ -569,24 +459,13 @@ const DEFAULT_QUESTS = [
 
 function freshState(){
   return {
-    name:"Cipher",
-    mode:"holiday",
-    level:1,
-    xp:0,
-    totalXP:0,
+    name:"Cipher",mode:"holiday",level:1,xp:0,totalXP:0,
     pillars:JSON.parse(JSON.stringify(PILLARS)),
-    quests:[],
-    history:[],
-    achievements:[],
-    streak:0,
-    lastActiveDate:"",
-    schedule:{
-      wake:"07:00",
-      bed:"23:00",
-      chore:"17:00",
-      social:"16:00"
-    },
+    quests:[],history:[],achievements:[],streak:0,lastActiveDate:"",
+    schedule:{wake:"07:00",bed:"23:00",chore:"17:00",social:"16:00"},
     reminderDates:{},
+    focus:{sessions:0,totalMinutes:0,history:[]},
+    wakeVerifiedDate:"",
     createdAt:new Date().toISOString()
   };
 }
@@ -594,440 +473,190 @@ function freshState(){
 function loadState(){
   try{
     const saved=localStorage.getItem(STORAGE_KEY);
-
     if(saved){
       const data=JSON.parse(saved);
       const base=freshState();
-
       return {
-        ...base,
-        ...data,
+        ...base,...data,
         mode:data.mode==="boarding"?"boarding":"holiday",
         pillars:{...base.pillars,...(data.pillars||{})},
         schedule:{...base.schedule,...(data.schedule||{})},
         reminderDates:data.reminderDates||{},
+        focus:{...base.focus,...(data.focus||{})},
         quests:Array.isArray(data.quests)?data.quests:[],
         history:Array.isArray(data.history)?data.history:[],
         achievements:Array.isArray(data.achievements)?data.achievements:[]
       };
     }
-
     const old=localStorage.getItem(OLD_KEY);
     if(old)return migrateOldState(JSON.parse(old));
-
-  }catch(error){
-    console.error("Load error",error);
-  }
-
+  }catch(error){console.error("Load error",error)}
   return freshState();
 }
 
 function migrateOldState(old){
   const s=freshState();
-
   s.name=old.name||"Cipher";
   s.level=Math.max(1,Number(old.level)||1);
   s.xp=Number(old.xp)||0;
   s.totalXP=Number(old.totalXP)||0;
   s.history=Array.isArray(old.history)?old.history:[];
   s.achievements=Array.isArray(old.achievements)?old.achievements:[];
-
-  const mapping={
-    INT:"INT",
-    TEC:"TEC",
-    STR:"PHY",
-    VIT:"HYG",
-    PER:"DEF",
-    DIS:"SOC"
-  };
-
+  const mapping={INT:"INT",TEC:"TEC",STR:"PHY",VIT:"HYG",PER:"DEF",DIS:"SOC"};
   Object.entries(old.stats||{}).forEach(([key,value])=>{
     const target=mapping[key];
-    if(target){
-      s.pillars[target].xp=Math.max(0,(Number(value)||1)-1)*10;
-    }
+    if(target)s.pillars[target].xp=Math.max(0,(Number(value)||1)-1)*10;
   });
-
   s.quests=(old.quests||[]).map(q=>({
     id:"migrated_"+Math.random().toString(36).slice(2),
-    name:q.name||"Previous mission",
-    pillar:"INT",
-    xp:Number(q.xp)||10,
-    frequency:"once",
-    done:!!q.done,
-    created:q.created||new Date().toISOString(),
-    doneDates:[]
+    name:q.name||"Previous mission",pillar:"INT",xp:Number(q.xp)||10,
+    frequency:"once",done:!!q.done,created:q.created||new Date().toISOString(),doneDates:[]
   }));
-
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(s));
-  }catch(e){}
-
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}
   return s;
 }
 
 let state=loadState();
+let focusTimer=null;
+let focusRemaining=25*60;
+let focusTotal=25*60;
+let focusRunning=false;
+let focusStartedAt=0;
+let cameraStream=null;
+let bedReminderShownDate="";
 
-function isBoardingMode(){
-  return state.mode==="boarding";
-}
-
+function isBoardingMode(){return state.mode==="boarding"}
 function save(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
-  }catch(e){
-    toast("Could not save. Export a backup and check device storage.");
-  }
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+  catch(e){toast("Could not save. Export a backup and check device storage.")}
 }
-
 function today(){
   const d=new Date();
-
-  return d.getFullYear()+"-"+
-    String(d.getMonth()+1).padStart(2,"0")+"-"+
-    String(d.getDate()).padStart(2,"0");
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
-
 function safeText(s){
-  return String(s).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function safeId(s){
-  return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
-}
-
+function safeId(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
 function toast(message){
   const el=document.getElementById("toast");
-  el.textContent=message;
-  el.classList.add("show");
-
+  el.textContent=message;el.classList.add("show");
   clearTimeout(toast.timer);
-
-  toast.timer=setTimeout(()=>{
-    el.classList.remove("show");
-  },2600);
+  toast.timer=setTimeout(()=>el.classList.remove("show"),2600);
 }
-
 function rankForXP(xp){
-  if(xp>=1500)return "S";
-  if(xp>=1000)return "A";
-  if(xp>=600)return "B";
-  if(xp>=300)return "C";
-  if(xp>=100)return "D";
-  return "E";
+  if(xp>=1500)return "S";if(xp>=1000)return "A";if(xp>=600)return "B";
+  if(xp>=300)return "C";if(xp>=100)return "D";return "E";
 }
-
 function totalCompletions(){
-  return state.quests.reduce((n,q)=>{
-    if(q.frequency==="daily"){
-      return n+(q.doneDates||[]).length;
-    }
-    return n+(q.done?1:0);
-  },0);
+  return state.quests.reduce((n,q)=>q.frequency==="daily"?n+(q.doneDates||[]).length:n+(q.done?1:0),0);
 }
-
 function isDoneToday(q){
-  if(q.frequency==="daily"){
-    return (q.doneDates||[]).includes(today());
-  }
-  return !!q.done;
+  return q.frequency==="daily"?(q.doneDates||[]).includes(today()):!!q.done;
 }
-
 function addHistory(message){
-  state.history.unshift({
-    message,
-    date:new Date().toLocaleString()
-  });
-
+  state.history.unshift({message,date:new Date().toLocaleString()});
   state.history=state.history.slice(0,150);
 }
-
 function addXP(pillar,amount,reason){
-  if(isBoardingMode())return;
-  if(!state.pillars[pillar]||!Number.isFinite(amount)||amount<=0)return;
-
-  state.pillars[pillar].xp+=amount;
-  state.totalXP+=amount;
-  state.xp+=amount;
-
+  if(isBoardingMode()||!state.pillars[pillar]||!Number.isFinite(amount)||amount<=0)return;
+  state.pillars[pillar].xp+=amount;state.totalXP+=amount;state.xp+=amount;
   addHistory("+"+amount+" XP · "+reason);
-
   while(state.xp>=state.level*100){
-    state.xp-=state.level*100;
-    state.level++;
+    state.xp-=state.level*100;state.level++;
     toast("LEVEL UP! MONARCH LEVEL "+state.level);
   }
-
-  save();
-  checkAchievements();
-  renderAll();
+  save();checkAchievements();renderAll();
 }
-
 function prepareDailyQuests(){
   if(isBoardingMode())return;
-
   const key=today();
-
   DEFAULT_QUESTS.forEach((item,index)=>{
     const id="daily_"+key+"_"+index;
-
     if(!state.quests.some(q=>q.id===id)){
-      state.quests.unshift({
-        id,
-        name:item[0],
-        pillar:item[1],
-        xp:item[2],
-        frequency:"daily",
-        doneDates:[],
-        created:key
-      });
+      state.quests.unshift({id,name:item[0],pillar:item[1],xp:item[2],frequency:"daily",doneDates:[],created:key});
     }
   });
-
   save();
 }
-
 function completeQuest(id){
   if(isBoardingMode())return;
-
   const q=state.quests.find(x=>x.id===id);
-
   if(!q||isDoneToday(q))return;
-
-  if(q.frequency==="daily"){
-    q.doneDates=q.doneDates||[];
-    q.doneDates.push(today());
-  }else{
-    q.done=true;
-  }
-
+  if(q.frequency==="daily"){q.doneDates=q.doneDates||[];q.doneDates.push(today())}
+  else q.done=true;
   addHistory("MISSION COMPLETED · "+q.name);
-  updateStreak();
-  addXP(q.pillar,q.xp,q.name);
-
-  toast("Mission complete · +"+q.xp+" XP");
-  renderAll();
+  updateStreak();addXP(q.pillar,q.xp,q.name);
+  toast("Mission complete · +"+q.xp+" XP");renderAll();
 }
-
 function updateStreak(){
-  const key=today();
-
-  if(state.lastActiveDate===key)return;
-
-  const yesterday=new Date();
-  yesterday.setDate(yesterday.getDate()-1);
-
-  const y=yesterday.getFullYear()+"-"+
-    String(yesterday.getMonth()+1).padStart(2,"0")+"-"+
-    String(yesterday.getDate()).padStart(2,"0");
-
+  const key=today();if(state.lastActiveDate===key)return;
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  const y=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
   state.streak=state.lastActiveDate===y?state.streak+1:1;
-  state.lastActiveDate=key;
-
-  save();
+  state.lastActiveDate=key;save();
 }
-
 function createQuest(event){
-  if(isBoardingMode()){
-    event.preventDefault();
-    return;
-  }
-
+  if(isBoardingMode()){event.preventDefault();return}
   event.preventDefault();
-
   const name=document.getElementById("questName").value.trim();
   const pillar=document.getElementById("questPillar").value;
   const xp=Number(document.getElementById("questReward").value);
   const frequency=document.getElementById("questFrequency").value;
-
   if(!name||!state.pillars[pillar])return;
-
-  state.quests.unshift({
-    id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2),
-    name,
-    pillar,
-    xp,
-    frequency,
-    done:false,
-    doneDates:[],
-    created:today()
-  });
-
-  addHistory("MISSION CREATED · "+name);
-  save();
-
-  document.getElementById("questForm").reset();
-
-  renderAll();
-  toast("Mission created.");
+  state.quests.unshift({id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2),name,pillar,xp,frequency,done:false,doneDates:[],created:today()});
+  addHistory("MISSION CREATED · "+name);save();
+  document.getElementById("questForm").reset();renderAll();toast("Mission created.");
 }
-
 function deleteQuest(id){
   if(isBoardingMode())return;
-
   const q=state.quests.find(x=>x.id===id);
-
   if(!q||!confirm("Delete this mission?"))return;
-
-  state.quests=state.quests.filter(x=>x.id!==id);
-
-  save();
-  renderAll();
-  toast("Mission deleted.");
+  state.quests=state.quests.filter(x=>x.id!==id);save();renderAll();toast("Mission deleted.");
 }
-
 function showPage(id){
   if(isBoardingMode())return;
-
-  document.querySelectorAll(".page").forEach(p=>{
-    p.classList.remove("active");
-  });
-
-  document.querySelectorAll(".nav button").forEach(b=>{
-    b.classList.remove("active");
-  });
-
-  const page=document.getElementById(id);
-  if(!page)return;
-
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  const page=document.getElementById(id);if(!page)return;
   page.classList.add("active");
-
-  const button=document.querySelector(
-    '.nav button[data-page="'+id+'"]'
-  );
-
+  const button=document.querySelector('.nav button[data-page="'+id+'"]');
   if(button)button.classList.add("active");
-
-  renderAll();
-  window.scrollTo({top:0,behavior:"smooth"});
+  renderAll();window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function renderPillars(){
-  const html=Object.entries(state.pillars).map(([id,p])=>{
+  document.getElementById("pillarList").innerHTML=Object.entries(state.pillars).map(([id,p])=>{
     const rank=rankForXP(p.xp);
-
     const next=[100,300,600,1000,1500].find(n=>p.xp<n)||1500;
-
-    const previous=({
-      E:0,D:100,C:300,B:600,A:1000,S:1500
-    })[rank];
-
-    const progress=rank==="S"
-      ?100
-      :Math.min(100,(p.xp-previous)/(next-previous)*100);
-
-    return `<div class="pillar">
-      <div class="row">
-        <span class="pillar-title">${safeText(p.name)}</span>
-        <span class="rank">${rank} RANK</span>
-      </div>
-      <p class="small muted">${safeText(p.desc)}</p>
-      <div class="row">
-        <span class="small muted">${p.xp} XP</span>
-        <span class="small xp">${rank==="S"?"MASTERED":next-p.xp+" XP to next rank"}</span>
-      </div>
-      <div class="progress">
-        <div style="width:${progress}%"></div>
-      </div>
-    </div>`;
+    const previous=({E:0,D:100,C:300,B:600,A:1000,S:1500})[rank];
+    const progress=rank==="S"?100:Math.min(100,(p.xp-previous)/(next-previous)*100);
+    return `<div class="pillar"><div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rank} RANK</span></div>
+    <p class="small muted">${safeText(p.desc)}</p><div class="row"><span class="small muted">${p.xp} XP</span><span class="small xp">${rank==="S"?"MASTERED":next-p.xp+" XP to next rank"}</span></div>
+    <div class="progress"><div style="width:${progress}%"></div></div></div>`;
   }).join("");
-
-  document.getElementById("pillarList").innerHTML=html;
-
-  document.getElementById("dashboardPillars").innerHTML=
-    Object.entries(state.pillars).map(([id,p])=>
-      `<div class="pillar">
-        <div class="row">
-          <span class="pillar-title">${safeText(p.name)}</span>
-          <span class="rank">${rankForXP(p.xp)}</span>
-        </div>
-        <div class="progress">
-          <div style="width:${Math.min(100,p.xp/1500*100)}%"></div>
-        </div>
-      </div>`
-    ).join("");
+  document.getElementById("dashboardPillars").innerHTML=Object.entries(state.pillars).map(([id,p])=>
+    `<div class="pillar"><div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rankForXP(p.xp)}</span></div><div class="progress"><div style="width:${Math.min(100,p.xp/1500*100)}%"></div></div></div>`
+  ).join("");
 }
-
 function renderQuests(){
-  const list=state.quests.filter(q=>
-    q.frequency!=="daily"||q.created===today()||!isDoneToday(q)
-  );
-
-  document.getElementById("questCount").textContent=
-    list.length+" missions";
-
-  document.getElementById("questList").innerHTML=list.length
-    ?list.map(q=>{
-      const done=isDoneToday(q);
-      const id=safeId(q.id);
-
-      return `<div class="quest ${done?"done":""}">
-        <div class="quest-info">
-          <div class="quest-name">${safeText(q.name)}</div>
-          <div class="quest-meta">
-            ${safeText(state.pillars[q.pillar]?.name||"Mission")}
-            · ${q.frequency==="daily"?"DAILY":"ONE TIME"}
-          </div>
-        </div>
-
-        <span class="xp">+${q.xp} XP</span>
-
-        <button type="button" class="complete-btn"
-          ${done?"disabled":""}
-          onclick="completeQuest('${id}')">
-          ${done?"COMPLETED":"COMPLETE"}
-        </button>
-
-        ${q.frequency!=="daily"?
-          `<button type="button" class="btn danger"
-            onclick="deleteQuest('${id}')">×</button>`:""}
-      </div>`;
-    }).join("")
-    :'<div class="empty">No missions available.</div>';
-
-  const daily=state.quests.filter(q=>
-    q.frequency==="daily"&&q.created===today()
-  );
-
-  document.getElementById("dashboardQuests").innerHTML=
-    daily.map(q=>{
-      const done=isDoneToday(q);
-      const id=safeId(q.id);
-
-      return `<div class="quest ${done?"done":""}">
-        <div class="quest-info">
-          <div class="quest-name">${safeText(q.name)}</div>
-          <div class="quest-meta">
-            ${safeText(state.pillars[q.pillar]?.name||"")}
-          </div>
-        </div>
-
-        <span class="xp">+${q.xp} XP</span>
-
-        <button type="button" class="complete-btn"
-          ${done?"disabled":""}
-          onclick="completeQuest('${id}')">
-          ${done?"DONE":"COMPLETE"}
-        </button>
-      </div>`;
-    }).join("");
-
-  const done=daily.filter(isDoneToday).length;
-  const total=daily.length;
-
-  document.getElementById("dailyProgress").textContent=
-    done+" / "+total;
-
-  document.getElementById("dailyBar").style.width=
-    (total?done/total*100:0)+"%";
+  const list=state.quests.filter(q=>q.frequency!=="daily"||q.created===today()||!isDoneToday(q));
+  document.getElementById("questCount").textContent=list.length+" missions";
+  document.getElementById("questList").innerHTML=list.length?list.map(q=>{
+    const done=isDoneToday(q),id=safeId(q.id);
+    return `<div class="quest ${done?"done":""}"><div class="quest-info"><div class="quest-name">${safeText(q.name)}</div><div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"Mission")} · ${q.frequency==="daily"?"DAILY":"ONE TIME"}</div></div>
+    <span class="xp">+${q.xp} XP</span><button type="button" class="complete-btn" ${done?"disabled":""} onclick="completeQuest('${id}')">${done?"COMPLETED":"COMPLETE"}</button>
+    ${q.frequency!=="daily"?`<button type="button" class="btn danger" onclick="deleteQuest('${id}')">×</button>`:""}</div>`;
+  }).join(""):'<div class="empty">No missions available.</div>';
+  const daily=state.quests.filter(q=>q.frequency==="daily"&&q.created===today());
+  document.getElementById("dashboardQuests").innerHTML=daily.map(q=>{
+    const done=isDoneToday(q),id=safeId(q.id);
+    return `<div class="quest ${done?"done":""}"><div class="quest-info"><div class="quest-name">${safeText(q.name)}</div><div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"")}</div></div>
+    <span class="xp">+${q.xp} XP</span><button type="button" class="complete-btn" ${done?"disabled":""} onclick="completeQuest('${id}')">${done?"DONE":"COMPLETE"}</button></div>`;
+  }).join("");
+  const done=daily.filter(isDoneToday).length,total=daily.length;
+  document.getElementById("dailyProgress").textContent=done+" / "+total;
+  document.getElementById("dailyBar").style.width=(total?done/total*100:0)+"%";
 }
-
 function renderAchievements(){
   const achievements=[
     ["first","First Mission","Complete your first mission.",totalCompletions()>=1],
@@ -1038,58 +667,30 @@ function renderAchievements(){
     ["pillar","Eight Pillars","Earn XP in all eight pillars.",Object.values(state.pillars).every(p=>p.xp>0)],
     ["xp1000","Experience Seeker","Earn 1,000 total XP.",state.totalXP>=1000]
   ];
-
   achievements.forEach(a=>{
     if(a[3]&&!state.achievements.includes(a[0])){
-      state.achievements.push(a[0]);
-      addHistory("ACHIEVEMENT UNLOCKED · "+a[1]);
-      save();
+      state.achievements.push(a[0]);addHistory("ACHIEVEMENT UNLOCKED · "+a[1]);save();
     }
   });
-
-  document.getElementById("achievementList").innerHTML=
-    achievements.map(a=>
-      `<div class="quest">
-        <div style="font-size:23px">${a[3]?"🏆":"◇"}</div>
-        <div class="quest-info">
-          <div class="quest-name">${a[1]}</div>
-          <div class="quest-meta">${a[2]}</div>
-        </div>
-        <span class="rank">${a[3]?"UNLOCKED":"LOCKED"}</span>
-      </div>`
-    ).join("");
+  document.getElementById("achievementList").innerHTML=achievements.map(a=>
+    `<div class="quest"><div style="font-size:23px">${a[3]?"🏆":"◇"}</div><div class="quest-info"><div class="quest-name">${a[1]}</div><div class="quest-meta">${a[2]}</div></div><span class="rank">${a[3]?"UNLOCKED":"LOCKED"}</span></div>`
+  ).join("");
 }
-
-function checkAchievements(){
-  if(isBoardingMode())return;
-  renderAchievements();
-}
-
+function checkAchievements(){if(!isBoardingMode())renderAchievements()}
 function renderDashboard(){
   document.getElementById("welcomeName").textContent=state.name;
   document.getElementById("levelDisplay").textContent=state.level;
-
-  document.getElementById("rankDisplay").textContent=
-    rankForXP(state.totalXP)+" OVERALL RANK";
-
-  document.getElementById("xpDisplay").textContent=
-    state.totalXP.toLocaleString();
-
+  document.getElementById("rankDisplay").textContent=rankForXP(state.totalXP)+" OVERALL RANK";
+  document.getElementById("xpDisplay").textContent=state.totalXP.toLocaleString();
   document.getElementById("streakDisplay").textContent=state.streak;
   document.getElementById("completedDisplay").textContent=totalCompletions();
-
   const required=state.level*100;
-
-  document.getElementById("levelProgressText").textContent=
-    state.xp+" / "+required+" XP";
-
-  document.getElementById("levelProgress").style.width=
-    Math.min(100,state.xp/required*100)+"%";
-
-  document.getElementById("nextLevelText").textContent=
-    (required-state.xp)+" XP to next level";
+  document.getElementById("levelProgressText").textContent=state.xp+" / "+required+" XP";
+  document.getElementById("levelProgress").style.width=Math.min(100,state.xp/required*100)+"%";
+  document.getElementById("nextLevelText").textContent=(required-state.xp)+" XP to next level";
+  document.getElementById("focusRecord").textContent=state.focus.sessions+" sessions";
+  document.getElementById("focusMinutesTotal").textContent=state.focus.totalMinutes+" min";
 }
-
 function renderSchedule(){
   document.getElementById("wakeTime").value=state.schedule.wake;
   document.getElementById("bedTime").value=state.schedule.bed;
@@ -1097,285 +698,292 @@ function renderSchedule(){
   document.getElementById("socialTime").value=state.schedule.social;
   document.getElementById("userName").value=state.name;
 }
-
 function updateModeDisplay(){
   const boarding=isBoardingMode();
-
   const overlay=document.getElementById("boardingOverlay");
   const nav=document.getElementById("mainNav");
   const button=document.getElementById("boardingModeButton");
-
   overlay.classList.toggle("active",boarding);
   nav.style.display=boarding?"none":"flex";
-
-  document.getElementById("headerStatus").textContent=
-    boarding
-      ?"● SCHOOL MODE · PAUSED"
-      :"● HOLIDAY MODE · ONLINE";
-
-  document.getElementById("modeLabel").textContent=
-    boarding?"BOARDING SCHOOL MODE":"HOLIDAY MODE";
-
-  document.getElementById("modeStatus").textContent=
-    boarding?"PAUSED":"ACTIVE";
-
-  document.getElementById("modeDescription").textContent=
-    boarding
-      ?"Your Monarch system is paused. Your progress is preserved."
-      :"All Monarch features are running normally.";
-
-  button.textContent=
-    boarding
-      ?"RETURN TO HOLIDAY MODE"
-      :"ACTIVATE BOARDING SCHOOL MODE";
-
-  button.onclick=
-    boarding
-      ?switchToHoliday
-      :switchToBoarding;
-
-  button.style.display="block";
-  button.style.visibility="visible";
+  document.getElementById("headerStatus").textContent=boarding?"● SCHOOL MODE · PAUSED":"● HOLIDAY MODE · ONLINE";
+  document.getElementById("modeLabel").textContent=boarding?"BOARDING SCHOOL MODE":"HOLIDAY MODE";
+  document.getElementById("modeStatus").textContent=boarding?"PAUSED":"ACTIVE";
+  document.getElementById("modeDescription").textContent=boarding?"Your Monarch system is paused. Your progress is preserved.":"All Monarch features are running normally.";
+  button.textContent=boarding?"RETURN TO HOLIDAY MODE":"ACTIVATE BOARDING SCHOOL MODE";
+  button.onclick=boarding?switchToHoliday:switchToBoarding;
+  button.style.display="block";button.style.visibility="visible";
 }
-
+function renderFocusHistory(){
+  const history=state.focus.history||[];
+  document.getElementById("focusHistory").innerHTML=history.length
+    ?history.slice(0,8).map(item=>`<div class="quest"><div class="quest-info"><div class="quest-name">${safeText(item.task||"Focus session")}</div><div class="quest-meta">${safeText(item.date||"")}</div></div><span class="xp">${Number(item.minutes)||0} min</span></div>`).join("")
+    :"No completed sessions yet.";
+}
+function renderWake(){
+  const done=state.wakeVerifiedDate===today();
+  document.getElementById("wakeDateStatus").textContent=done?"COMPLETED TODAY":"NOT VERIFIED";
+  document.getElementById("wakeStatus").textContent=done?"Morning check-in complete. Your day has been recorded.":"Complete the morning interaction to confirm your check-in.";
+}
 function renderAll(){
-  renderDashboard();
-  renderPillars();
-  renderQuests();
-  renderAchievements();
-  renderSchedule();
-  updateModeDisplay();
+  renderDashboard();renderPillars();renderQuests();renderAchievements();
+  renderSchedule();updateModeDisplay();renderFocusHistory();renderWake();
 }
 
+/* Boarding School / Holiday mode */
 function switchToBoarding(){
   if(isBoardingMode())return;
-
-  if(!confirm(
-    "Activate Boarding School Mode?\n\n"+
-    "Your quests, XP, reminders and routines will pause. "+
-    "Your progress will be preserved."
-  ))return;
-
-  state.mode="boarding";
-  save();
-
-  updateModeDisplay();
-  toast("Boarding School Mode activated.");
+  if(!confirm("Activate Boarding School Mode?\n\nYour quests, XP, reminders and routines will pause. Your progress will be preserved."))return;
+  state.mode="boarding";pauseFocus();stopCamera();save();updateModeDisplay();toast("Boarding School Mode activated.");
 }
-
 function switchToHoliday(){
   if(!isBoardingMode())return;
-
-  if(!confirm(
-    "Reactivate CIPHER MONARCH and resume your progress?"
-  ))return;
-
-  state.mode="holiday";
-  save();
-
-  prepareDailyQuests();
-  renderAll();
-
-  toast("Holiday Mode activated. Welcome back.");
+  if(!confirm("Reactivate CIPHER MONARCH and resume your progress?"))return;
+  state.mode="holiday";save();prepareDailyQuests();renderAll();toast("Holiday Mode activated. Welcome back.");
 }
-
 function saveName(){
   if(isBoardingMode())return;
-
   const name=document.getElementById("userName").value.trim();
-
   if(!name)return toast("Enter a name first.");
-
-  state.name=name;
-  save();
-  renderAll();
-
-  toast("Identity updated.");
+  state.name=name;save();renderAll();toast("Identity updated.");
 }
-
 function saveSchedule(){
   if(isBoardingMode())return;
-
   state.schedule={
     wake:document.getElementById("wakeTime").value||"07:00",
     bed:document.getElementById("bedTime").value||"23:00",
     chore:document.getElementById("choreTime").value||"17:00",
     social:document.getElementById("socialTime").value||"16:00"
   };
-
-  save();
-  toast("Routine schedule saved.");
+  save();toast("Routine schedule saved.");
 }
-
 async function enableNotifications(){
   if(isBoardingMode())return;
-
-  if(!("Notification" in window)){
-    toast("This browser does not support notifications.");
-    return;
-  }
-
+  if(!("Notification" in window))return toast("This browser does not support notifications.");
   try{
     const permission=await Notification.requestPermission();
-
-    document.getElementById("notificationStatus").textContent=
-      permission==="granted"
-        ?"Notifications permitted. Keep the app active for local scheduled reminders."
-        :"Notifications are not permitted.";
-
-    toast(
-      permission==="granted"
-        ?"Notification permission granted."
-        :"Permission not granted."
-    );
-
-  }catch(e){
-    toast("Notification permission could not be requested.");
-  }
+    document.getElementById("notificationStatus").textContent=permission==="granted"
+      ?"Notifications permitted. Keep the app active for local scheduled reminders."
+      :"Notifications are not permitted.";
+    toast(permission==="granted"?"Notification permission granted.":"Permission not granted.");
+  }catch(e){toast("Notification permission could not be requested.")}
 }
-
 function checkReminders(){
   if(isBoardingMode())return;
-
-  if(!("Notification" in window)||Notification.permission!=="granted")return;
-
   const now=new Date();
-
-  const current=
-    String(now.getHours()).padStart(2,"0")+":"+
-    String(now.getMinutes()).padStart(2,"0");
-
+  const current=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
   const key=today();
-
+  if(current===state.schedule.bed&&bedReminderShownDate!==key){
+    bedReminderShownDate=key;
+    document.getElementById("bedOverlay").classList.add("active");
+  }
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
   const reminders=[
     ["wake","Wake-up protocol","Good morning. Your morning mission is ready."],
     ["bed","Bedtime protocol","It is time to wind down and prepare for tomorrow."],
     ["chore","Household mission","Check your household mission."],
     ["social","Social development","Time for your social development mission."]
   ];
-
   reminders.forEach(([id,title,body])=>{
     if(current===state.schedule[id]&&state.reminderDates[id]!==key){
-      state.reminderDates[id]=key;
-      save();
-
-      new Notification(title,{
-        body,
-        icon:"./icon.svg"
-      });
+      state.reminderDates[id]=key;save();
+      new Notification(title,{body,icon:"./icon.svg"});
     }
   });
 }
+function closeBedOverlay(){document.getElementById("bedOverlay").classList.remove("active")}
 
-function exportBackup(){
-  const blob=new Blob(
-    [JSON.stringify(state,null,2)],
-    {type:"application/json"}
-  );
+/* Focus timer */
+function formatTime(seconds){
+  const m=Math.floor(Math.max(0,seconds)/60);
+  const s=Math.max(0,seconds)%60;
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function updateFocusDisplay(){
+  const text=formatTime(focusRemaining);
+  document.getElementById("focusClock").textContent=text;
+  document.getElementById("focusScreenClock").textContent=text;
+  const pct=focusTotal?((focusTotal-focusRemaining)/focusTotal)*100:0;
+  document.getElementById("focusBar").style.width=pct+"%";
+}
+function startFocus(){
+  if(isBoardingMode())return;
+  if(focusRunning)return;
+  if(focusRemaining<=0){
+    focusTotal=Number(document.getElementById("focusDuration").value)*60;
+    focusRemaining=focusTotal;
+  }
+  if(!focusStartedAt){
+    focusTotal=Number(document.getElementById("focusDuration").value)*60;
+    focusRemaining=focusTotal;
+    focusStartedAt=Date.now();
+  }
+  focusRunning=true;
+  document.getElementById("focusStartButton").disabled=true;
+  document.getElementById("focusPauseButton").disabled=false;
+  document.getElementById("focusStatus").textContent="Focus session in progress.";
+  document.getElementById("focusScreenTask").textContent=document.getElementById("focusTask").value.trim()||"One task. One session.";
+  document.getElementById("focusScreenOverlay").classList.add("active");
+  updateFocusDisplay();
+  focusTimer=setInterval(()=>{
+    if(!focusRunning)return;
+    focusRemaining=Math.max(0,focusRemaining-1);
+    updateFocusDisplay();
+    if(focusRemaining<=0)finishFocus();
+  },1000);
+}
+function pauseFocus(){
+  if(!focusRunning)return;
+  focusRunning=false;clearInterval(focusTimer);
+  document.getElementById("focusStartButton").disabled=false;
+  document.getElementById("focusPauseButton").disabled=true;
+  document.getElementById("focusStatus").textContent="Session paused. Resume when ready.";
+  document.getElementById("focusScreenOverlay").classList.remove("active");
+}
+function finishFocus(){
+  clearInterval(focusTimer);focusRunning=false;
+  const minutes=Math.round(focusTotal/60);
+  const task=document.getElementById("focusTask").value.trim()||"Focus session";
+  state.focus.sessions=(Number(state.focus.sessions)||0)+1;
+  state.focus.totalMinutes=(Number(state.focus.totalMinutes)||0)+minutes;
+  state.focus.history=state.focus.history||[];
+  state.focus.history.unshift({task,minutes,date:new Date().toLocaleString()});
+  state.focus.history=state.focus.history.slice(0,30);
+  addHistory("FOCUS SESSION · "+minutes+" MIN · "+task);
+  save();
+  focusRemaining=0;
+  document.getElementById("focusStatus").textContent="Session complete. Take a short break.";
+  document.getElementById("focusStartButton").disabled=false;
+  document.getElementById("focusPauseButton").disabled=true;
+  document.getElementById("focusScreenOverlay").classList.remove("active");
+  updateFocusDisplay();renderAll();toast("Focus session complete.");
+  focusStartedAt=0;
+}
+function endFocus(){
+  if(focusRunning){
+    if(!confirm("End this focus session? It will not be counted as completed."))return;
+  }
+  clearInterval(focusTimer);focusRunning=false;focusStartedAt=0;
+  focusTotal=Number(document.getElementById("focusDuration").value)*60;
+  focusRemaining=focusTotal;
+  document.getElementById("focusStartButton").disabled=false;
+  document.getElementById("focusPauseButton").disabled=true;
+  document.getElementById("focusStatus").textContent="Session ended. You can start a new one.";
+  document.getElementById("focusScreenOverlay").classList.remove("active");
+  updateFocusDisplay();
+}
+function leaveFocusScreen(){
+  document.getElementById("focusScreenOverlay").classList.remove("active");
+}
+document.getElementById("focusDuration").addEventListener("change",()=>{
+  if(focusRunning)return;
+  focusTotal=Number(document.getElementById("focusDuration").value)*60;
+  focusRemaining=focusTotal;focusStartedAt=0;updateFocusDisplay();
+});
 
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download="cipher-monarch-backup.json";
-  a.click();
-
-  URL.revokeObjectURL(url);
-  toast("Backup exported.");
+/* Morning check and optional camera preview */
+async function startCamera(){
+  if(isBoardingMode())return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    toast("Camera preview is unavailable in this browser or connection.");
+    return;
+  }
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user"},audio:false
+    });
+    const video=document.getElementById("cameraPreview");
+    video.srcObject=cameraStream;
+    video.style.display="block";
+    await video.play();
+    toast("Camera preview active. Nothing is being recorded.");
+  }catch(error){
+    toast("Camera permission was denied or the camera is unavailable.");
+  }
+}
+function stopCamera(){
+  if(cameraStream){
+    cameraStream.getTracks().forEach(track=>track.stop());
+    cameraStream=null;
+  }
+  const video=document.getElementById("cameraPreview");
+  video.pause();video.srcObject=null;video.style.display="none";
+}
+function completeWakeChallenge(){
+  if(isBoardingMode())return;
+  if(state.wakeVerifiedDate===today())return toast("Today's morning check-in is already complete.");
+  if(!confirm("Confirm that you are up and ready to begin your day?"))return;
+  state.wakeVerifiedDate=today();
+  addHistory("MORNING CHECK-IN COMPLETED");
+  updateStreak();save();stopCamera();renderAll();
+  toast("Morning check-in complete. Have a good day.");
+}
+function updateWakeClock(){
+  const d=new Date();
+  document.getElementById("wakeClock").textContent=
+    String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
 }
 
+/* Backup and application */
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="cipher-monarch-backup.json";a.click();
+  URL.revokeObjectURL(url);toast("Backup exported.");
+}
 function importBackup(){
   if(isBoardingMode())return;
-
   const file=document.getElementById("importFile").files[0];
-
   if(!file)return toast("Choose a backup file first.");
-
   const reader=new FileReader();
-
   reader.onload=()=>{
     try{
       const data=JSON.parse(reader.result);
-
-      if(!data.pillars||!data.quests||typeof data.totalXP!=="number"){
-        throw new Error("Invalid backup");
-      }
-
+      if(!data.pillars||!data.quests||typeof data.totalXP!=="number")throw new Error("Invalid backup");
       if(!confirm("Replace current progress with this backup?"))return;
-
       state={
-        ...freshState(),
-        ...data,
+        ...freshState(),...data,
         mode:data.mode==="boarding"?"boarding":"holiday",
         pillars:{...PILLARS,...data.pillars},
-        schedule:{
-          ...freshState().schedule,
-          ...(data.schedule||{})
-        }
+        schedule:{...freshState().schedule,...(data.schedule||{})},
+        focus:{...freshState().focus,...(data.focus||{})}
       };
-
-      save();
-      renderAll();
-      toast("Backup restored.");
-
-    }catch(e){
-      toast("Invalid backup file.");
-    }
+      save();renderAll();toast("Backup restored.");
+    }catch(e){toast("Invalid backup file.")}
   };
-
   reader.readAsText(file);
 }
-
 function resetSystem(){
-  if(!confirm(
-    "This will erase your Monarch progress. Have you exported a backup?"
-  ))return;
-
+  if(!confirm("This will erase your Monarch progress. Have you exported a backup?"))return;
   if(!confirm("Confirm permanent reset?"))return;
-
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
+  localStorage.removeItem(STORAGE_KEY);location.reload();
 }
-
 function checkAppStatus(){
   document.getElementById("appStatus").textContent=
-    "Service worker: "+
-    ("serviceWorker" in navigator?"supported by this browser":"not supported")+
-    " · Notifications: "+
-    ("Notification" in window?"supported":"not supported");
+    "Service worker: "+("serviceWorker" in navigator?"supported by this browser":"not supported")+
+    " · Notifications: "+("Notification" in window?"supported":"not supported")+
+    " · Camera: "+(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?"available on secure connection":"unavailable");
 }
 
 function initialize(){
-  if(!isBoardingMode()){
-    prepareDailyQuests();
-  }
-
-  document.getElementById("questPillar").innerHTML=
-    Object.entries(PILLARS).map(([id,p])=>
-      `<option value="${id}">${safeText(p.name)}</option>`
-    ).join("");
-
-  document.getElementById("questForm").addEventListener(
-    "submit",
-    createQuest
-  );
-
-  renderAll();
-
+  if(!isBoardingMode())prepareDailyQuests();
+  document.getElementById("questPillar").innerHTML=Object.entries(PILLARS).map(([id,p])=>
+    `<option value="${id}">${safeText(p.name)}</option>`
+  ).join("");
+  document.getElementById("questForm").addEventListener("submit",createQuest);
+  focusTotal=Number(document.getElementById("focusDuration").value)*60;
+  focusRemaining=focusTotal;
+  updateFocusDisplay();updateWakeClock();renderAll();
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("./sw.js")
       .then(()=>console.log("CIPHER MONARCH service worker registered."))
-      .catch(error=>console.error(
-        "Service worker registration failed:",
-        error
-      ));
+      .catch(error=>console.error("Service worker registration failed:",error));
   }
-
   setInterval(checkReminders,15000);
-
+  setInterval(updateWakeClock,15000);
   console.log("CIPHER MONARCH 2027 initialized.");
 }
-
+window.addEventListener("beforeunload",stopCamera);
 initialize();
 </script>
 </body>
