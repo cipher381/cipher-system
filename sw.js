@@ -1,11 +1,13 @@
 
-const CACHE_NAME = "cipher-monarch-pwa-v1";
+const CACHE_NAME = "cipher-monarch-pwa-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", event => {
@@ -18,13 +20,15 @@ self.addEventListener("install", event => {
 
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key => key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
@@ -35,6 +39,37 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
+  const isHTML =
+    event.request.mode === "navigate" ||
+    url.pathname.endsWith("/index.html") ||
+    url.pathname.endsWith("/");
+
+  if (isHTML) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(event.request, copy)
+            );
+          }
+
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match(event.request) ||
+            await caches.match("./index.html") ||
+            Response.error()
+          );
+        })
+    );
+
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
@@ -42,10 +77,12 @@ self.addEventListener("fetch", event => {
       return fetch(event.request).then(response => {
         if (response.ok) {
           const copy = response.clone();
+
           caches.open(CACHE_NAME).then(cache =>
             cache.put(event.request, copy)
           );
         }
+
         return response;
       });
     })
