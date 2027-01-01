@@ -3,1100 +3,775 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b12">
-<title>CIPHER MONARCH | 2027</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="CIPHER MONARCH — Personal development and discipline system.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>CIPHER MONARCH 2027</title>
+<link rel="manifest" href="./manifest.json">
 <style>
-:root {
- --bg:#070b12;
- --panel:#101c2b;
- --panel2:#15263a;
- --line:#263d55;
- --cyan:#39d9f5;
- --blue:#4385ff;
- --green:#4be0a0;
- --gold:#ffc766;
- --red:#ff647c;
- --text:#e9f4ff;
- --muted:#8296aa;
+:root{
+  --bg:#07111f;--panel:#0d1b2b;--panel2:#12253a;
+  --line:#203951;--cyan:#42d9ff;--blue:#168bff;
+  --purple:#9875ff;--green:#45dda0;--gold:#ffc66d;
+  --red:#ff6b7e;--text:#edf7ff;--muted:#8ba2b8;
+  --radius:17px;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;min-height:100vh;
+  margin:0;background:radial-gradient(ellipse at 50% -20%,#193b5b,transparent 55%),var(--bg);
+  color:var(--text);font-family:Inter,Arial,sans-serif;
+  min-height:100vh;padding-bottom:85px
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{
- position:sticky;top:0;z-index:10;
- background:#080e18f5;border-bottom:1px solid var(--line);
- padding:16px 4%;display:flex;
- justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 18px;background:#07111fee;
+  border-bottom:1px solid var(--line);backdrop-filter:blur(15px)
 }
-.logo{font-size:17px;font-weight:800;letter-spacing:2px;color:var(--cyan)}
-.status{font-size:11px;color:var(--green)}
-main{max-width:1200px;margin:auto;padding:25px 4% 60px}
-nav{
- display:flex;gap:8px;overflow-x:auto;
- padding-bottom:20px;
-}
-nav button,.btn{
- background:var(--panel2);color:var(--text);
- border:1px solid var(--line);border-radius:8px;
- padding:11px 14px;font-size:11px;white-space:nowrap;
-}
-nav button.active,.primary{
- background:linear-gradient(110deg,#12648a,#1748a2);
- border-color:var(--cyan);color:white;
-}
-button:disabled{opacity:.4;cursor:not-allowed}
-.page{display:none}
+.logo{font-weight:900;letter-spacing:2px;color:var(--cyan)}
+.header-right{font-size:11px;color:var(--green)}
+main{width:min(900px,100%);margin:auto;padding:20px 15px}
+.page{display:none;animation:fade .2s ease}
 .page.active{display:block}
-h2,h3{margin-top:0}
-.heading{font-size:19px;letter-spacing:1px}
-.sub{color:var(--muted);font-size:12px;margin-bottom:20px}
-.grid{
- display:grid;grid-template-columns:repeat(12,1fr);gap:14px;
-}
-.card{
- background:linear-gradient(145deg,#142337,#0c1725);
- border:1px solid var(--line);border-radius:13px;
- padding:17px;min-width:0;
-}
-.s3{grid-column:span 3}
-.s4{grid-column:span 4}
-.s5{grid-column:span 5}
-.s6{grid-column:span 6}
-.s7{grid-column:span 7}
-.s8{grid-column:span 8}
-.s12{grid-column:span 12}
-.label{
- color:var(--muted);font-size:10px;
- letter-spacing:1.3px;text-transform:uppercase;
-}
-.number{font-size:29px;font-weight:800;margin:10px 0}
-.cyan{color:var(--cyan)}
-.green{color:var(--green)}
-.gold{color:var(--gold)}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:25px;margin-bottom:7px}
+h2{font-size:19px}
+h3{font-size:14px}
 .muted{color:var(--muted)}
 .small{font-size:11px}
-.rank{font-size:31px;font-weight:800;color:var(--cyan)}
-.track{
- height:8px;background:#1b2b3e;border-radius:20px;
- overflow:hidden;margin:10px 0;
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:800}
+.card{
+  background:linear-gradient(145deg,#11253a,#0b1726);
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:17px;margin-bottom:13px;min-width:0
 }
-.fill{
- height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));
- transition:width .3s;
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.metric{font-size:27px;font-weight:900;margin:8px 0;color:var(--cyan)}
+.metric.gold{color:var(--gold)}
+.metric.green{color:var(--green)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress{height:8px;border-radius:20px;background:#1c3045;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px}
+.btn{
+  background:#142b42;color:var(--text);border:1px solid var(--line);
+  padding:11px 13px;border-radius:10px;font-size:12px
 }
-.top{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
-}
-.form-label{font-size:11px;color:var(--muted)}
+.btn.primary{background:linear-gradient(110deg,#12648a,#1748a2);border-color:var(--cyan)}
+.btn.green{border-color:#23674e;color:var(--green)}
+.btn.danger{border-color:#713344;color:var(--red)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 .input{
- width:100%;background:#091321;border:1px solid var(--line);
- color:var(--text);padding:12px;border-radius:8px;margin:7px 0 13px;
+  width:100%;background:#081523;color:var(--text);
+  border:1px solid var(--line);padding:12px;border-radius:9px;
+  margin:7px 0 13px
 }
+label{font-size:11px;color:var(--muted)}
 .quest{
- display:flex;align-items:center;gap:12px;
- padding:13px 0;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:11px;
+  padding:13px 0;border-bottom:1px solid var(--line)
 }
-.quest:last-child{border:0}
+.quest:last-child{border-bottom:0}
 .quest-info{flex:1;min-width:0}
-.quest-name{font-size:13px;font-weight:600}
+.quest-name{font-weight:700;font-size:13px;overflow-wrap:anywhere}
 .quest-meta{font-size:10px;color:var(--muted);margin-top:5px}
 .quest.done .quest-name{text-decoration:line-through;color:var(--muted)}
-.xp{font-size:10px;color:var(--cyan);white-space:nowrap}
-.check{width:21px;height:21px;accent-color:var(--cyan)}
-.pillar{
- background:#0c1928;border:1px solid var(--line);
- border-radius:10px;padding:14px;margin-bottom:10px;
+.check{width:22px;height:22px;accent-color:var(--cyan)}
+.xp{color:var(--cyan);font-size:11px;white-space:nowrap}
+.pillar{padding:13px 0;border-bottom:1px solid var(--line)}
+.pillar:last-child{border:0}
+.pillar-title{font-size:13px;font-weight:800}
+.rank{font-size:12px;color:var(--gold);font-weight:900}
+.nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:#081421f5;border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;
+  padding:9px 3px max(9px,env(safe-area-inset-bottom));
+  backdrop-filter:blur(16px)
 }
-.pillar-name{font-weight:700;font-size:13px}
-.pillar-description{font-size:11px;color:var(--muted);margin:6px 0}
-.pillar-rank{font-size:12px;color:var(--cyan);font-weight:700}
-.badge{
- display:inline-block;border:1px solid var(--line);
- padding:5px 8px;border-radius:6px;
- font-size:10px;color:var(--cyan);
+.nav button{
+  background:none;border:0;color:var(--muted);
+  font-size:10px;padding:7px 5px;min-width:0
 }
-.empty{text-align:center;padding:24px;color:var(--muted);font-size:12px}
-.history-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.nav button.active{color:var(--cyan)}
+.nav span{display:block;font-size:18px;margin-bottom:3px}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.notice{
+  padding:12px;border:1px solid #27516c;
+  border-radius:10px;background:#10283b;
+  color:#bcecff;font-size:11px;line-height:1.6
+}
 .toast{
- position:fixed;bottom:22px;left:50%;
- transform:translate(-50%,120px);
- background:#102a40;border:1px solid var(--cyan);
- padding:13px 18px;border-radius:9px;
- z-index:100;transition:.3s;font-size:12px;
- max-width:90%;text-align:center;
+  position:fixed;bottom:90px;left:50%;transform:translate(-50%,150px);
+  background:#12314a;border:1px solid var(--cyan);
+  padding:13px 18px;border-radius:12px;z-index:80;
+  font-size:12px;transition:.25s;max-width:90%;text-align:center
 }
 .toast.show{transform:translate(-50%,0)}
-.danger{color:var(--red);border-color:#713344}
-footer{text-align:center;padding:25px;color:#53677d;font-size:10px}
-@media(max-width:750px){
- .s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}
- main{padding:20px 4% 50px}
- .number{font-size:25px}
+.stat-line{display:flex;justify-content:space-between;font-size:11px}
+@media(min-width:650px){
+  main{padding:30px 22px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nav{left:50%;right:auto;transform:translateX(-50%);width:min(650px,100%);border:1px solid var(--line);border-radius:18px 18px 0 0}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">CIPHER <span style="color:white">MONARCH</span></div>
- <div class="status">● SYSTEM ONLINE</div>
+  <div class="logo">♛ CIPHER MONARCH</div>
+  <div class="header-right">● SYSTEM ONLINE</div>
 </header>
 
 <main>
 
-<nav id="navigation">
- <button class="active" data-page="dashboard">⌂ DASHBOARD</button>
- <button data-page="pillars">◈ PILLARS</button>
- <button data-page="quests">⚔ QUESTS</button>
- <button data-page="missions">♛ MISSIONS</button>
- <button data-page="achievements">✧ ACHIEVEMENTS</button>
- <button data-page="analytics">◷ ANALYTICS</button>
- <button data-page="settings">⚙ SETTINGS</button>
-</nav>
-
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
- <h2 class="heading">MONARCH DASHBOARD</h2>
- <p class="sub">Your development. Your responsibility. Your evolution.</p>
+  <div class="eyebrow">MONARCH PROTOCOL · 2027</div>
+  <h1>Welcome back, <span id="welcomeName">Cipher</span>.</h1>
+  <p class="muted small">Build consistency. Develop capability. Earn your rank.</p>
 
- <div class="grid">
-  <div class="card s3">
-   <div class="label">MONARCH LEVEL</div>
-   <div class="number cyan" id="level">1</div>
-  </div>
-  <div class="card s3">
-   <div class="label">TOTAL XP</div>
-   <div class="number" id="totalXP">0</div>
-  </div>
-  <div class="card s3">
-   <div class="label">OVERALL RANK</div>
-   <div class="rank" id="overallRank">E</div>
-  </div>
-  <div class="card s3">
-   <div class="label">QUESTS COMPLETED</div>
-   <div class="number green" id="completed">0</div>
-  </div>
-
-  <div class="card s8">
-   <div class="top">
-    <div>
-     <div class="label">MONARCH PROFILE</div>
-     <h3 id="profileName">CIPHER</h3>
+  <div class="grid">
+    <div class="card">
+      <div class="muted small">MONARCH LEVEL</div>
+      <div class="metric" id="levelDisplay">1</div>
+      <div class="small muted" id="rankDisplay">E RANK</div>
     </div>
-    <div class="rank" id="profileRank">E</div>
-   </div>
-   <div class="top">
-    <span class="small muted" id="levelLabel">LEVEL 1</span>
-    <span class="small cyan" id="xpLabel">0 / 100 XP</span>
-   </div>
-   <div class="track"><div class="fill" id="xpBar"></div></div>
-   <div class="small muted" id="nextLevel">100 XP to next level</div>
+    <div class="card">
+      <div class="muted small">TOTAL EXPERIENCE</div>
+      <div class="metric" id="xpDisplay">0</div>
+      <div class="small muted">Lifetime XP</div>
+    </div>
+    <div class="card">
+      <div class="muted small">CURRENT STREAK</div>
+      <div class="metric gold" id="streakDisplay">0</div>
+      <div class="small muted">Consistent days</div>
+    </div>
+    <div class="card">
+      <div class="muted small">MISSIONS COMPLETED</div>
+      <div class="metric green" id="completedDisplay">0</div>
+      <div class="small muted">Total completions</div>
+    </div>
   </div>
 
-  <div class="card s4">
-   <div class="label">TODAY'S QUESTS</div>
-   <div class="number cyan" id="todayProgress">0/0</div>
-   <div class="track"><div class="fill" id="todayBar"></div></div>
-   <div class="small muted">Daily completion</div>
+  <div class="card">
+    <div class="row">
+      <strong>MONARCH PROGRESSION</strong>
+      <span class="xp small" id="levelProgressText">0 / 100 XP</span>
+    </div>
+    <div class="progress"><div id="levelProgress" style="width:0%"></div></div>
+    <div class="small muted" id="nextLevelText">100 XP to next level</div>
   </div>
 
-  <div class="card s7">
-   <div class="top">
-    <h3 style="font-size:14px">ACTIVE QUESTS</h3>
-    <button class="btn" onclick="showPage('quests')">VIEW ALL →</button>
-   </div>
-   <div id="dashboardQuests"></div>
+  <div class="card">
+    <div class="row">
+      <h3>DAILY MISSIONS</h3>
+      <span class="small xp" id="dailyProgress">0 / 8</span>
+    </div>
+    <div class="progress"><div id="dailyBar" style="width:0%"></div></div>
+    <div id="dashboardQuests"></div>
+    <button class="btn primary" onclick="showPage('quests')">VIEW ALL MISSIONS →</button>
   </div>
 
-  <div class="card s5">
-   <h3 style="font-size:14px">PILLAR OVERVIEW</h3>
-   <div id="dashboardPillars"></div>
+  <div class="card">
+    <h3>YOUR EIGHT PILLARS</h3>
+    <div id="dashboardPillars"></div>
   </div>
 
-  <div class="card s12">
-   <div class="label">SYSTEM MESSAGE</div>
-   <p class="small muted" id="announcement">
-    Your 2027 development journey begins.
-   </p>
+  <div class="notice">
+    Your progress is saved on this device. Export a backup before changing browsers or clearing website data.
   </div>
- </div>
 </section>
 
-<!-- PILLARS -->
 <section class="page" id="pillars">
- <h2 class="heading">DEVELOPMENT PILLARS</h2>
- <p class="sub">Eight areas. One continuous development journey.</p>
- <div id="pillarList"></div>
+  <div class="eyebrow">CHARACTER DEVELOPMENT</div>
+  <h1>Eight Pillars</h1>
+  <p class="muted small">Develop useful abilities through real-world practice.</p>
+  <div class="card" id="pillarList"></div>
 </section>
 
-<!-- QUESTS -->
 <section class="page" id="quests">
- <h2 class="heading">QUEST CENTRE</h2>
- <p class="sub">Complete meaningful activities and record your progress.</p>
-
- <div class="card">
-  <h3 style="font-size:14px">CREATE QUEST</h3>
-  <form id="questForm">
-   <label class="form-label">Quest title</label>
-   <input class="input" id="questName" maxlength="100"
-    placeholder="Enter your quest..." required>
-
-   <label class="form-label">Development pillar</label>
-   <select class="input" id="questPillar"></select>
-
-   <div class="form-grid">
-    <div>
-     <label class="form-label">XP reward</label>
-     <select class="input" id="questXP">
-      <option value="10">10 XP · Easy</option>
-      <option value="20" selected>20 XP · Normal</option>
-      <option value="35">35 XP · Challenging</option>
-      <option value="50">50 XP · Major</option>
-     </select>
-    </div>
-    <div>
-     <label class="form-label">Quest type</label>
-     <select class="input" id="questType">
-      <option value="once">One-time quest</option>
-      <option value="daily">Daily quest</option>
-     </select>
-    </div>
-   </div>
-   <button class="btn primary" type="submit">＋ CREATE QUEST</button>
-  </form>
- </div>
-
- <div class="card" style="margin-top:15px">
-  <div class="top">
-   <h3 style="font-size:14px">YOUR QUESTS</h3>
-   <span class="badge" id="questCount">0 ACTIVE</span>
+  <div class="eyebrow">MISSION CONTROL</div>
+  <h1>Daily Missions</h1>
+  <p class="muted small">Complete a mission to earn experience in its pillar.</p>
+  <div class="card">
+    <h3>CREATE A MISSION</h3>
+    <form id="questForm">
+      <label for="questName">Mission name</label>
+      <input class="input" id="questName" maxlength="90" placeholder="Example: Complete a study session" required>
+      <label for="questPillar">Development pillar</label>
+      <select class="input" id="questPillar"></select>
+      <label for="questReward">XP reward</label>
+      <select class="input" id="questReward">
+        <option value="10">10 XP · Small</option>
+        <option value="20" selected>20 XP · Normal</option>
+        <option value="35">35 XP · Challenging</option>
+        <option value="50">50 XP · Major</option>
+      </select>
+      <label for="questFrequency">Frequency</label>
+      <select class="input" id="questFrequency">
+        <option value="once">One-time mission</option>
+        <option value="daily">Repeat daily</option>
+      </select>
+      <button class="btn primary" type="submit">＋ CREATE MISSION</button>
+    </form>
   </div>
-  <div id="questList"></div>
- </div>
+  <div class="card">
+    <div class="row"><h3>YOUR MISSIONS</h3><span class="small muted" id="questCount"></span></div>
+    <div id="questList"></div>
+  </div>
 </section>
 
-<!-- MISSIONS -->
 <section class="page" id="missions">
- <h2 class="heading">MONARCH MISSIONS</h2>
- <p class="sub">Larger objectives that require consistency.</p>
-
- <div class="card">
-  <h3 style="font-size:14px">WEEKLY TRIAL</h3>
-  <div class="label">THE SHADOW TRIAL</div>
-  <p class="small muted">Complete 10 quests this week.</p>
-  <div class="number gold" id="bossProgress">0 / 10</div>
-  <div class="track"><div class="fill" id="bossBar"></div></div>
-  <div class="small muted" id="bossStatus">Challenge in progress.</div>
- </div>
-
- <div class="card" style="margin-top:15px">
-  <h3 style="font-size:14px">2027 YEARLY OBJECTIVES</h3>
-  <div id="milestoneList"></div>
-  <button class="btn primary" onclick="addMilestone()">＋ ADD OBJECTIVE</button>
- </div>
+  <div class="eyebrow">DAILY OPERATIONS</div>
+  <h1>Routine Protocol</h1>
+  <p class="muted small">Your initial schedule and reminders.</p>
+  <div class="card">
+    <h3>WAKE-UP PROTOCOL</h3>
+    <div class="row">
+      <div><div class="metric">07:00</div><div class="small muted">Morning start</div></div>
+      <span class="rank">MORNING</span>
+    </div>
+    <p class="small muted">Get up, prepare for the day and confirm your morning mission.</p>
+  </div>
+  <div class="card">
+    <h3>BEDTIME PROTOCOL</h3>
+    <div class="row">
+      <div><div class="metric" style="color:var(--purple)">23:00</div><div class="small muted">Night routine begins</div></div>
+      <span class="rank">NIGHT</span>
+    </div>
+    <p class="small muted">Put away distractions, prepare for tomorrow and begin winding down.</p>
+  </div>
+  <div class="card">
+    <h3>REMINDER SETTINGS</h3>
+    <label for="wakeTime">Wake-up reminder</label>
+    <input class="input" type="time" id="wakeTime" value="07:00">
+    <label for="bedTime">Bedtime reminder</label>
+    <input class="input" type="time" id="bedTime" value="23:00">
+    <label for="choreTime">Household reminder</label>
+    <input class="input" type="time" id="choreTime" value="17:00">
+    <label for="socialTime">Social mission reminder</label>
+    <input class="input" type="time" id="socialTime" value="16:00">
+    <button class="btn primary" onclick="saveSchedule()">SAVE SCHEDULE</button>
+    <button class="btn" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button>
+    <p class="small muted" id="notificationStatus">Notification permission has not been requested.</p>
+  </div>
+  <div class="notice">
+    Browser reminders can work while this app is open. Reliable reminders after Android closes or suspends the app require a push-notification service. This version does not pretend to provide a guaranteed alarm.
+  </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
 <section class="page" id="achievements">
- <h2 class="heading">ACHIEVEMENTS</h2>
- <p class="sub">Recognition earned through action.</p>
- <div class="card" id="achievementList"></div>
+  <div class="eyebrow">RECOGNITION</div>
+  <h1>Achievements</h1>
+  <div class="card" id="achievementList"></div>
 </section>
 
-<!-- ANALYTICS -->
-<section class="page" id="analytics">
- <h2 class="heading">PROGRESS ANALYTICS</h2>
- <p class="sub">Review your development and consistency.</p>
- <div class="grid">
-  <div class="card s4">
-   <div class="label">TOTAL COMPLETIONS</div>
-   <div class="number cyan" id="analyticsCompleted">0</div>
-  </div>
-  <div class="card s4">
-   <div class="label">XP EARNED</div>
-   <div class="number" id="analyticsXP">0</div>
-  </div>
-  <div class="card s4">
-   <div class="label">ACTIVE OBJECTIVES</div>
-   <div class="number green" id="analyticsObjectives">0</div>
-  </div>
-  <div class="card s12">
-   <h3 style="font-size:14px">PILLAR PROGRESS</h3>
-   <div id="analyticsPillars"></div>
-  </div>
-  <div class="card s12">
-   <h3 style="font-size:14px">RECENT ACTIVITY</h3>
-   <div id="analyticsHistory"></div>
-  </div>
- </div>
-</section>
-
-<!-- SETTINGS -->
 <section class="page" id="settings">
- <h2 class="heading">SYSTEM SETTINGS</h2>
- <p class="sub">Manage your identity and saved progress.</p>
-
- <div class="card">
-  <h3 style="font-size:14px">MONARCH IDENTITY</h3>
-  <label class="form-label">Your name</label>
-  <input class="input" id="nameInput" maxlength="30">
-  <button class="btn primary" onclick="saveName()">SAVE NAME</button>
- </div>
-
- <div class="card" style="margin-top:15px">
-  <h3 style="font-size:14px">DATA MANAGEMENT</h3>
-  <p class="small muted">Export a backup or restore your saved data.</p>
-  <button class="btn" onclick="exportData()">EXPORT BACKUP</button>
-  <label class="btn" for="importFile" style="display:inline-block">
-   IMPORT BACKUP
-  </label>
-  <input type="file" id="importFile" accept=".json"
-   style="display:none">
- </div>
-
- <div class="card danger" style="margin-top:15px">
-  <h3 style="font-size:14px">DANGER ZONE</h3>
-  <p class="small muted">Resetting removes the current system progress.</p>
-  <button class="btn danger" onclick="resetSystem()">RESET SYSTEM</button>
- </div>
+  <div class="eyebrow">SYSTEM CONFIGURATION</div>
+  <h1>Settings</h1>
+  <div class="card">
+    <h3>MONARCH IDENTITY</h3>
+    <label for="userName">Your display name</label>
+    <input class="input" id="userName" maxlength="30">
+    <button class="btn primary" onclick="saveName()">SAVE NAME</button>
+  </div>
+  <div class="card">
+    <h3>DATA MANAGEMENT</h3>
+    <p class="small muted">Keep a backup of your progress.</p>
+    <button class="btn primary" onclick="exportBackup()">EXPORT BACKUP</button>
+    <label for="importFile">Restore a previous backup</label>
+    <input class="input" type="file" id="importFile" accept=".json,application/json">
+    <button class="btn" onclick="importBackup()">IMPORT BACKUP</button>
+  </div>
+  <div class="card">
+    <h3>APPLICATION</h3>
+    <p class="small muted">Install CIPHER MONARCH using Chrome's menu and Add to Home screen or Install app, when available.</p>
+    <button class="btn" onclick="checkAppStatus()">CHECK PWA STATUS</button>
+    <p class="small muted" id="appStatus"></p>
+  </div>
+  <div class="card">
+    <h3>DANGER ZONE</h3>
+    <p class="small muted">This permanently clears the saved Monarch progress on this website and device.</p>
+    <button class="btn danger" onclick="resetSystem()">RESET SYSTEM</button>
+  </div>
 </section>
 
-<footer>
- CIPHER MONARCH 2027 · PERSONAL DEVELOPMENT SYSTEM<br>
- BUILD CAPABILITY THROUGH CONSISTENT ACTION
-</footer>
 </main>
+
+<nav class="nav">
+  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
+  <button data-page="pillars" onclick="showPage('pillars')"><span>◈</span>Pillars</button>
+  <button data-page="quests" onclick="showPage('quests')"><span>⚔</span>Quests</button>
+  <button data-page="missions" onclick="showPage('missions')"><span>◷</span>Routine</button>
+  <button data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button>
+</nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 
-/* =====================================
-   CIPHER MONARCH 2027
-   CORE SYSTEM
-===================================== */
-
 const STORAGE_KEY = "cipher_monarch_2027_v1";
 const OLD_KEY = "cipher_system_v5";
 
-const pillars = {
- INT:{
-  name:"Intelligence",icon:"🧠",
-  description:"Academics, reasoning, knowledge and problem-solving."
- },
- FIN:{
-  name:"Financial",icon:"💰",
-  description:"Financial literacy, business and responsible money management."
- },
- PHY:{
-  name:"Physical",icon:"🏃",
-  description:"Fitness, mobility, coordination and healthy activity."
- },
- DEF:{
-  name:"Self Defence",icon:"🛡️",
-  description:"Awareness, avoidance, de-escalation and supervised training."
- },
- SOC:{
-  name:"Social",icon:"🤝",
-  description:"Communication, confidence, boundaries and relationships."
- },
- TEC:{
-  name:"Technological",icon:"💻",
-  description:"Programming, AI, electronics and engineering."
- },
- SPI:{
-  name:"Spiritual",icon:"✨",
-  description:"Faith, reflection, values and integrity."
- },
- HYG:{
-  name:"Hygiene",icon:"🧼",
-  description:"Personal care, cleanliness and healthy routines."
- }
+const PILLARS = {
+  INT:{name:"Intelligence",desc:"Learning, critical thinking and problem-solving.",xp:0},
+  FIN:{name:"Financial",desc:"Financial literacy, business and responsible planning.",xp:0},
+  PHY:{name:"Physical",desc:"Healthy movement, strength, coordination and recovery.",xp:0},
+  DEF:{name:"Self Defence",desc:"Awareness, boundaries, avoidance and supervised training.",xp:0},
+  SOC:{name:"Social",desc:"Communication, cooperation and healthy relationships.",xp:0},
+  TEC:{name:"Technological",desc:"Programming, engineering and digital skills.",xp:0},
+  SPI:{name:"Spiritual",desc:"Faith, reflection, values and purpose.",xp:0},
+  HYG:{name:"Hygiene",desc:"Personal care, cleanliness and healthy routines.",xp:0}
 };
 
-const rankLevels = [
- {name:"E",xp:0},
- {name:"D",xp:100},
- {name:"C",xp:300},
- {name:"B",xp:600},
- {name:"A",xp:1000},
- {name:"S",xp:1500}
+const DEFAULT_QUESTS = [
+  ["Complete a learning session","INT",20],
+  ["Practise financial literacy","FIN",15],
+  ["Complete healthy physical activity","PHY",20],
+  ["Practise awareness and safe decision-making","DEF",15],
+  ["Have a meaningful conversation","SOC",15],
+  ["Practise a technology skill","TEC",20],
+  ["Spend time in reflection or prayer","SPI",15],
+  ["Complete your personal hygiene routine","HYG",15]
 ];
 
 function freshState(){
- const stats={};
- Object.keys(pillars).forEach(k=>{
-  stats[k]={xp:0,rank:"E"};
- });
-
- return {
-  version:1,
-  name:"CIPHER",
-  level:1,
-  xp:0,
-  totalXP:0,
-  stats,
-  quests:[],
-  history:[],
-  achievements:[],
-  milestones:[],
-  boss:{week:"",completed:0},
-  createdAt:new Date().toISOString()
- };
+  return {
+    name:"Cipher",level:1,xp:0,totalXP:0,
+    pillars:JSON.parse(JSON.stringify(PILLARS)),
+    quests:[],history:[],achievements:[],
+    streak:0,lastActiveDate:"",
+    schedule:{wake:"07:00",bed:"23:00",chore:"17:00",social:"16:00"},
+    reminderDates:{},createdAt:new Date().toISOString()
+  };
 }
 
 function loadState(){
- try{
-  const saved=localStorage.getItem(STORAGE_KEY);
-  if(saved){
-   const data=JSON.parse(saved);
-   const base=freshState();
-   return {
-    ...base,...data,
-    stats:{...base.stats,...(data.stats||{})},
-    quests:Array.isArray(data.quests)?data.quests:[],
-    history:Array.isArray(data.history)?data.history:[],
-    achievements:Array.isArray(data.achievements)?data.achievements:[],
-    milestones:Array.isArray(data.milestones)?data.milestones:[],
-    boss:{...base.boss,...(data.boss||{})}
-   };
-  }
-
-  const old=localStorage.getItem(OLD_KEY);
-  if(old){
-   return migrateOldState(JSON.parse(old));
-  }
-
+  try{
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const data=JSON.parse(saved);
+      const base=freshState();
+      return {
+        ...base,...data,
+        pillars:{...base.pillars,...(data.pillars||{})},
+        schedule:{...base.schedule,...(data.schedule||{})},
+        reminderDates:data.reminderDates||{},
+        quests:Array.isArray(data.quests)?data.quests:[],
+        history:Array.isArray(data.history)?data.history:[],
+        achievements:Array.isArray(data.achievements)?data.achievements:[]
+      };
+    }
+    const old=localStorage.getItem(OLD_KEY);
+    if(old)return migrateOldState(JSON.parse(old));
+  }catch(error){console.error("Load error",error)}
   return freshState();
- }catch(error){
-  console.error("Load error:",error);
-  return freshState();
- }
 }
 
 function migrateOldState(old){
- const data=freshState();
- data.name=old.name||"CIPHER";
- data.level=old.level||1;
- data.xp=old.xp||0;
- data.totalXP=old.totalXP||0;
-
- const mapping={
-  INT:"INT",STR:"PHY",VIT:"HYG",
-  PER:"DEF",DIS:"SOC",TEC:"TEC"
- };
-
- Object.keys(mapping).forEach(oldKey=>{
-  const newKey=mapping[oldKey];
-  const oldValue=old.stats?.[oldKey]||1;
-  data.stats[newKey].xp=Math.max(0,(oldValue-1)*20);
- });
-
- data.quests=(old.quests||[]).map(q=>({
-  id:q.id||crypto.randomUUID(),
-  name:q.name||"Imported quest",
-  pillar:"INT",
-  xp:Number(q.xp)||10,
-  type:"once",
-  done:!!q.done,
-  doneDates:[],
-  created:q.created||new Date().toISOString(),
-  completedAt:q.completedAt||null
- }));
-
- data.history=(old.history||[]).map(h=>({
-  message:h.message||"Imported activity",
-  date:h.date||"Previous activity"
- }));
-
- data.achievements=old.achievements||[];
- data.boss={week:"",completed:0};
- return data;
+  const s=freshState();
+  s.name=old.name||"Cipher";
+  s.level=Math.max(1,Number(old.level)||1);
+  s.xp=Number(old.xp)||0;
+  s.totalXP=Number(old.totalXP)||0;
+  s.history=Array.isArray(old.history)?old.history:[];
+  s.achievements=Array.isArray(old.achievements)?old.achievements:[];
+  const mapping={INT:"INT",TEC:"TEC",STR:"PHY",VIT:"HYG",PER:"DEF",DIS:"SOC"};
+  Object.entries(old.stats||{}).forEach(([key,value])=>{
+    const target=mapping[key];
+    if(target)s.pillars[target].xp=Math.max(0,(Number(value)||1)-1)*10;
+  });
+  s.quests=(old.quests||[]).map(q=>({
+    id:"migrated_"+Math.random().toString(36).slice(2),
+    name:q.name||"Previous mission",
+    pillar:"INT",xp:Number(q.xp)||10,
+    frequency:"once",done:!!q.done,created:q.created||new Date().toISOString(),
+    doneDates:[]
+  }));
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s))}catch(e){}
+  return s;
 }
 
 let state=loadState();
 
 function save(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
- }catch(error){
-  notify("Save failed. Export a backup and check browser storage.");
-  console.error(error);
- }
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+  catch(e){toast("Could not save. Export a backup and check device storage.")}
 }
 
-function todayKey(){
- const d=new Date();
- return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")
-  +"-"+String(d.getDate()).padStart(2,"0");
+function today(){
+  const d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
 function weekKey(){
- const d=new Date();
- const date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
- const day=date.getUTCDay()||7;
- date.setUTCDate(date.getUTCDate()+4-day);
- const year=date.getUTCFullYear();
- const start=new Date(Date.UTC(year,0,1));
- const week=Math.ceil((((date-start)/86400000)+1)/7);
- return year+"-W"+week;
+  const d=new Date();
+  const first=new Date(d.getFullYear(),0,1);
+  return d.getFullYear()+"-"+Math.ceil((((d-first)/86400000)+first.getDay()+1)/7);
 }
 
-function notify(message){
- const el=document.getElementById("toast");
- el.textContent=message;
- el.classList.add("show");
- clearTimeout(notify.timer);
- notify.timer=setTimeout(()=>el.classList.remove("show"),2600);
+function safeText(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
 }
 
-function log(message){
- state.history.unshift({
-  message,
-  date:new Date().toLocaleString()
- });
- state.history=state.history.slice(0,200);
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>el.classList.remove("show"),2600);
 }
 
 function rankForXP(xp){
- let rank="E";
- rankLevels.forEach(r=>{
-  if(xp>=r.xp)rank=r.name;
- });
- return rank;
+  if(xp>=1500)return "S";
+  if(xp>=1000)return "A";
+  if(xp>=600)return "B";
+  if(xp>=300)return "C";
+  if(xp>=100)return "D";
+  return "E";
 }
 
-function currentLevelXP(){
- return state.level*100;
+function totalCompletions(){
+  return state.quests.reduce((n,q)=>{
+    if(q.frequency==="daily")return n+(q.doneDates||[]).length;
+    return n+(q.done?1:0);
+  },0);
 }
 
-function addXP(amount,pillar,reason){
- amount=Number(amount);
- if(!Number.isFinite(amount)||amount<=0)return;
-
- state.totalXP+=amount;
- state.xp+=amount;
-
- if(pillars[pillar]){
-  state.stats[pillar].xp+=amount;
-  state.stats[pillar].rank=rankForXP(state.stats[pillar].xp);
- }
-
- while(state.xp>=currentLevelXP()){
-  state.xp-=currentLevelXP();
-  state.level++;
-  notify("LEVEL UP! You reached level "+state.level);
- }
-
- log("+"+amount+" XP · "+reason);
- save();
- checkAchievements();
+function isDoneToday(q){
+  if(q.frequency==="daily")return (q.doneDates||[]).includes(today());
+  return !!q.done;
 }
 
-/* =====================================
-   QUEST ENGINE
-===================================== */
+function addHistory(message){
+  state.history.unshift({message,date:new Date().toLocaleString()});
+  state.history=state.history.slice(0,150);
+}
 
-const dailyTemplates=[
- {name:"Study or learn something new",pillar:"INT",xp:20},
- {name:"Learn one financial concept",pillar:"FIN",xp:15},
- {name:"Complete a healthy physical activity",pillar:"PHY",xp:15},
- {name:"Practise awareness and personal safety",pillar:"DEF",xp:10},
- {name:"Have a meaningful respectful conversation",pillar:"SOC",xp:10},
- {name:"Practise a technology skill",pillar:"TEC",xp:20},
- {name:"Spend time in prayer or reflection",pillar:"SPI",xp:10},
- {name:"Complete your personal hygiene routine",pillar:"HYG",xp:10}
-];
+function addXP(pillar,amount,reason){
+  if(!state.pillars[pillar]||!Number.isFinite(amount)||amount<=0)return;
+  state.pillars[pillar].xp+=amount;
+  state.totalXP+=amount;
+  state.xp+=amount;
+  addHistory("+"+amount+" XP · "+reason);
+
+  while(state.xp>=state.level*100){
+    state.xp-=state.level*100;
+    state.level++;
+    toast("LEVEL UP! MONARCH LEVEL "+state.level);
+  }
+  save();
+  checkAchievements();
+  renderAll();
+}
 
 function prepareDailyQuests(){
- const today=todayKey();
-
- dailyTemplates.forEach((template,index)=>{
-  const id="daily_"+today+"_"+index;
-  if(!state.quests.some(q=>q.id===id)){
-   state.quests.unshift({
-    id,
-    name:template.name,
-    pillar:template.pillar,
-    xp:template.xp,
-    type:"daily",
-    dueDate:today,
-    done:false,
-    doneDates:[],
-    created:new Date().toISOString()
-   });
-  }
- });
-}
-
-function isQuestDone(q){
- if(q.type==="daily"){
-  return Array.isArray(q.doneDates)&&q.doneDates.includes(todayKey());
- }
- return !!q.done;
+  const key=today();
+  DEFAULT_QUESTS.forEach((item,index)=>{
+    const id="daily_"+key+"_"+index;
+    if(!state.quests.some(q=>q.id===id)){
+      state.quests.unshift({
+        id,name:item[0],pillar:item[1],xp:item[2],
+        frequency:"daily",doneDates:[],created:key
+      });
+    }
+  });
+  save();
 }
 
 function completeQuest(id){
- const quest=state.quests.find(q=>q.id===id);
- if(!quest||isQuestDone(quest))return;
+  const q=state.quests.find(x=>x.id===id);
+  if(!q||isDoneToday(q))return;
 
- if(quest.type==="daily"){
-  if(!Array.isArray(quest.doneDates))quest.doneDates=[];
-  quest.doneDates.push(todayKey());
- }else{
-  quest.done=true;
-  quest.completedAt=new Date().toISOString();
- }
+  if(q.frequency==="daily"){
+    q.doneDates=q.doneDates||[];
+    q.doneDates.push(today());
+  }else{
+    q.done=true;
+  }
 
- log("QUEST COMPLETED · "+quest.name);
- state.boss.completed++;
- addXP(quest.xp,quest.pillar,quest.name);
- save();
- renderAll();
- checkBoss();
- notify("Quest completed! +"+quest.xp+" XP");
+  addHistory("MISSION COMPLETED · "+q.name);
+  updateStreak();
+  addXP(q.pillar,q.xp,q.name);
+  toast("Mission complete · +"+q.xp+" XP");
+  renderAll();
+}
+
+function updateStreak(){
+  const key=today();
+  if(state.lastActiveDate===key)return;
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
+  const y=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
+  state.streak=state.lastActiveDate===y?state.streak+1:1;
+  state.lastActiveDate=key;
+  save();
+}
+
+function createQuest(event){
+  event.preventDefault();
+  const name=document.getElementById("questName").value.trim();
+  const pillar=document.getElementById("questPillar").value;
+  const xp=Number(document.getElementById("questReward").value);
+  const frequency=document.getElementById("questFrequency").value;
+  if(!name||!state.pillars[pillar])return;
+
+  state.quests.unshift({
+    id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2),
+    name,pillar,xp,frequency,done:false,doneDates:[],created:today()
+  });
+  addHistory("MISSION CREATED · "+name);
+  save();
+  document.getElementById("questForm").reset();
+  renderAll();
+  toast("Mission created.");
 }
 
 function deleteQuest(id){
- const quest=state.quests.find(q=>q.id===id);
- if(!quest)return;
- if(!confirm("Delete this quest?"))return;
- state.quests=state.quests.filter(q=>q.id!==id);
- log("QUEST DELETED · "+quest.name);
- save();
- renderAll();
-}
-
-document.getElementById("questForm").addEventListener("submit",e=>{
- e.preventDefault();
-
- const name=document.getElementById("questName").value.trim();
- const pillar=document.getElementById("questPillar").value;
- const xp=Number(document.getElementById("questXP").value);
- const type=document.getElementById("questType").value;
-
- if(!name)return;
-
- const quest={
-  id:crypto.randomUUID(),
-  name,pillar,xp,type,
-  done:false,
-  doneDates:[],
-  created:new Date().toISOString()
- };
-
- if(type==="daily")quest.dueDate=todayKey();
-
- state.quests.unshift(quest);
- log("NEW QUEST CREATED · "+name);
- save();
- e.target.reset();
- renderAll();
- notify("Quest created.");
-});
-
-/* =====================================
-   WEEKLY MISSION
-===================================== */
-
-function refreshBoss(){
- const week=weekKey();
- if(state.boss.week!==week){
-  state.boss={week,completed:0};
-  log("NEW WEEKLY TRIAL STARTED");
+  const q=state.quests.find(x=>x.id===id);
+  if(!q||!confirm("Delete this mission?"))return;
+  state.quests=state.quests.filter(x=>x.id!==id);
   save();
- }
+  renderAll();
+  toast("Mission deleted.");
 }
 
-function checkBoss(){
- if(state.boss.completed>=10){
-  const key="boss_"+state.boss.week;
-  if(!state.achievements.includes(key)){
-   state.achievements.push(key);
-   addXP(100,"SOC","Weekly Shadow Trial");
-   log("WEEKLY TRIAL COMPLETED");
-   notify("SHADOW TRIAL COMPLETED!");
-   save();
-  }
- }
-}
-
-/* =====================================
-   ACHIEVEMENTS
-===================================== */
-
-const achievementDefinitions=[
- {id:"first",name:"FIRST STEP",description:"Complete your first quest.",test:()=>totalCompletions()>=1},
- {id:"five",name:"RISING MONARCH",description:"Complete five quests.",test:()=>totalCompletions()>=5},
- {id:"twenty",name:"CONSISTENCY",description:"Complete twenty quests.",test:()=>totalCompletions()>=20},
- {id:"hundred",name:"CENTURION",description:"Complete one hundred quests.",test:()=>totalCompletions()>=100},
- {id:"level5",name:"EVOLUTION",description:"Reach level five.",test:()=>state.level>=5},
- {id:"level10",name:"ELITE",description:"Reach level ten.",test:()=>state.level>=10},
- {id:"xp1000",name:"EXPERIENCE SEEKER",description:"Earn 1,000 total XP.",test:()=>state.totalXP>=1000}
-];
-
-function totalCompletions(){
- return state.quests.reduce((total,q)=>{
-  return total+(q.type==="daily"?(q.doneDates||[]).length:(q.done?1:0));
- },0);
-}
-
-function checkAchievements(){
- achievementDefinitions.forEach(a=>{
-  if(a.test()&&!state.achievements.includes(a.id)){
-   state.achievements.push(a.id);
-   log("ACHIEVEMENT UNLOCKED · "+a.name);
-   notify("ACHIEVEMENT UNLOCKED: "+a.name);
-   save();
-  }
- });
-}
-
-/* =====================================
-   MILESTONES
-===================================== */
-
-function addMilestone(){
- const name=prompt("Enter your 2027 objective:");
- if(!name||!name.trim())return;
-
- state.milestones.push({
-  id:crypto.randomUUID(),
-  name:name.trim(),
-  done:false
- });
- log("NEW OBJECTIVE · "+name);
- save();
- renderAll();
-}
-
-function toggleMilestone(id){
- const m=state.milestones.find(x=>x.id===id);
- if(!m)return;
- m.done=!m.done;
- log((m.done?"OBJECTIVE COMPLETED · ":"OBJECTIVE REOPENED · ")+m.name);
- save();
- renderAll();
-}
-
-function deleteMilestone(id){
- if(!confirm("Delete this objective?"))return;
- state.milestones=state.milestones.filter(m=>m.id!==id);
- save();
- renderAll();
-}
-
-/* =====================================
-   PAGE NAVIGATION
-===================================== */
-
-function showPage(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-
- const target=document.getElementById(page);
- if(!target)return;
-
- target.classList.add("active");
- document.querySelector('[data-page="'+page+'"]').classList.add("active");
- renderAll();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
-document.getElementById("navigation").addEventListener("click",e=>{
- const button=e.target.closest("button[data-page]");
- if(button)showPage(button.dataset.page);
-});
-
-/* =====================================
-   RENDER FUNCTIONS
-===================================== */
-
-function pillarProgress(key){
- const xp=state.stats[key].xp;
- return {
-  xp,
-  rank:rankForXP(xp),
-  progress:Math.min(100,xp/1500*100)
- };
-}
-
-function renderDashboard(){
- document.getElementById("profileName").textContent=state.name;
- document.getElementById("level").textContent=state.level;
- document.getElementById("totalXP").textContent=state.totalXP.toLocaleString();
- document.getElementById("overallRank").textContent=rankForXP(state.totalXP);
- document.getElementById("profileRank").textContent=rankForXP(state.totalXP);
- document.getElementById("completed").textContent=totalCompletions();
-
- const required=currentLevelXP();
- const percent=Math.min(100,state.xp/required*100);
-
- document.getElementById("levelLabel").textContent="LEVEL "+state.level;
- document.getElementById("xpLabel").textContent=state.xp+" / "+required+" XP";
- document.getElementById("xpBar").style.width=percent+"%";
- document.getElementById("nextLevel").textContent=
-  (required-state.xp)+" XP remaining to next level";
-
- const today=state.quests.filter(q=>q.type==="daily"&&q.dueDate===todayKey());
- const done=today.filter(isQuestDone).length;
- document.getElementById("todayProgress").textContent=done+"/"+today.length;
- document.getElementById("todayBar").style.width=
-  (today.length?done/today.length*100:0)+"%";
-
- const active=state.quests.filter(q=>!isQuestDone(q)).slice(0,6);
- document.getElementById("dashboardQuests").innerHTML=
-  active.length?active.map(q=>`
-   <div class="quest">
-    <div class="quest-info">
-     <div class="quest-name">${escapeHTML(q.name)}</div>
-     <div class="quest-meta">${pillars[q.pillar]?.name||q.pillar}</div>
-    </div>
-    <span class="xp">+${q.xp} XP</span>
-    <button class="btn" onclick="completeQuest('${q.id}')">DONE</button>
-   </div>`).join(""):'<div class="empty">All current quests completed.</div>';
-
- document.getElementById("dashboardPillars").innerHTML=
-  Object.keys(pillars).map(k=>{
-   const p=pillarProgress(k);
-   return `<div class="stat-row">
-    <div class="top small">
-     <span>${pillars[k].icon} ${pillars[k].name}</span>
-     <span class="cyan">${p.rank}</span>
-    </div>
-    <div class="track"><div class="fill" style="width:${p.progress}%"></div></div>
-   </div>`;
-  }).join("");
-
- document.getElementById("announcement").textContent=
-  "You have completed "+totalCompletions()+" activities. Continue developing your eight pillars.";
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  const button=document.querySelector('.nav button[data-page="'+id+'"]');
+  if(button)button.classList.add("active");
+  renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function renderPillars(){
- document.getElementById("pillarList").innerHTML=
-  Object.keys(pillars).map(k=>{
-   const p=pillarProgress(k);
-   return `<div class="pillar">
-    <div class="top">
-     <div class="pillar-name">${pillars[k].icon} ${pillars[k].name}</div>
-     <div class="pillar-rank">${p.rank} RANK</div>
-    </div>
-    <div class="pillar-description">${pillars[k].description}</div>
-    <div class="top small">
-     <span class="muted">${p.xp} PILLAR XP</span>
-     <span class="cyan">${Math.round(p.progress)}%</span>
-    </div>
-    <div class="track"><div class="fill" style="width:${p.progress}%"></div></div>
-    <div class="small muted">Next rank: ${
-     rankLevels.find(r=>r.xp>p.xp)?.name||"MAX RANK"
-    }</div>
-   </div>`;
+  const html=Object.entries(state.pillars).map(([id,p])=>{
+    const rank=rankForXP(p.xp);
+    const next=[100,300,600,1000,1500].find(n=>p.xp<n)||1500;
+    const previous=({E:0,D:100,C:300,B:600,A:1000,S:1500})[rank];
+    const progress=rank==="S"?100:Math.min(100,(p.xp-previous)/(next-previous)*100);
+    return `<div class="pillar">
+      <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rank} RANK</span></div>
+      <p class="small muted">${safeText(p.desc)}</p>
+      <div class="row"><span class="small muted">${p.xp} XP</span><span class="small xp">${rank==="S"?"MASTERED":next-p.xp+" XP to next rank"}</span></div>
+      <div class="progress"><div style="width:${progress}%"></div></div>
+    </div>`;
   }).join("");
+  document.getElementById("pillarList").innerHTML=html;
+  document.getElementById("dashboardPillars").innerHTML=Object.entries(state.pillars).map(([id,p])=>
+    `<div class="pillar">
+      <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rankForXP(p.xp)}</span></div>
+      <div class="progress"><div style="width:${Math.min(100,p.xp/1500*100)}%"></div></div>
+    </div>`
+  ).join("");
 }
 
 function renderQuests(){
- const list=document.getElementById("questList");
- const active=state.quests.filter(q=>!isQuestDone(q));
- document.getElementById("questCount").textContent=active.length+" ACTIVE";
-
- if(!state.quests.length){
-  list.innerHTML='<div class="empty">No quests available.</div>';
-  return;
- }
-
- list.innerHTML=state.quests.map(q=>{
-  const done=isQuestDone(q);
-  return `<div class="quest ${done?"done":""}">
-   <div class="quest-info">
-    <div class="quest-name">${escapeHTML(q.name)}</div>
-    <div class="quest-meta">
-     ${pillars[q.pillar]?.name||q.pillar} · ${q.type.toUpperCase()} ·
-     ${done?"COMPLETED":"ACTIVE"}
-    </div>
-   </div>
-   <span class="xp">+${q.xp} XP</span>
-   <button class="btn" ${done?"disabled":""}
-    onclick="completeQuest('${q.id}')">${done?"DONE":"COMPLETE"}</button>
-   <button class="btn danger" onclick="deleteQuest('${q.id}')">×</button>
-  </div>`;
- }).join("");
-}
-
-function renderMissions(){
- const count=Math.min(10,state.boss.completed);
- document.getElementById("bossProgress").textContent=count+" / 10";
- document.getElementById("bossBar").style.width=count*10+"%";
- document.getElementById("bossStatus").textContent=
-  count>=10?"TRIAL COMPLETED":"Complete "+(10-count)+" more quests.";
-
- document.getElementById("milestoneList").innerHTML=
-  state.milestones.length?state.milestones.map(m=>`
-   <div class="quest">
-    <input class="check" type="checkbox" ${m.done?"checked":""}
-     onchange="toggleMilestone('${m.id}')">
-    <div class="quest-info">
-     <div class="quest-name">${escapeHTML(m.name)}</div>
-     <div class="quest-meta">${m.done?"COMPLETED":"IN PROGRESS"}</div>
-    </div>
-    <button class="btn danger" onclick="deleteMilestone('${m.id}')">×</button>
-   </div>`).join(""):'<div class="empty">Add your first yearly objective.</div>';
+  const list=state.quests.filter(q=>q.frequency!=="daily"||q.created===today()||!isDoneToday(q));
+  document.getElementById("questCount").textContent=list.length+" missions";
+  document.getElementById("questList").innerHTML=list.length?list.map(q=>{
+    const done=isDoneToday(q);
+    return `<div class="quest ${done?"done":""}">
+      <input class="check" type="checkbox" ${done?"checked disabled":""} onchange="completeQuest('${q.id}')">
+      <div class="quest-info">
+        <div class="quest-name">${safeText(q.name)}</div>
+        <div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"Mission")} · ${q.frequency==="daily"?"DAILY":"ONE TIME"}</div>
+      </div>
+      <span class="xp">+${q.xp}</span>
+      ${q.frequency!=="daily"?`<button class="btn danger" onclick="deleteQuest('${q.id}')">×</button>`:""}
+    </div>`;
+  }).join(""):'<div class="empty">No missions available.</div>';
+  document.getElementById("dashboardQuests").innerHTML=state.quests.filter(q=>q.frequency==="daily").map(q=>
+    `<div class="quest ${isDoneToday(q)?"done":""}">
+      <input class="check" type="checkbox" ${isDoneToday(q)?"checked disabled":""} onchange="completeQuest('${q.id}')">
+      <div class="quest-info"><div class="quest-name">${safeText(q.name)}</div><div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"")}</div></div>
+      <span class="xp">+${q.xp}</span>
+    </div>`
+  ).join("");
+  const done=state.quests.filter(q=>q.frequency==="daily"&&isDoneToday(q)).length;
+  const total=state.quests.filter(q=>q.frequency==="daily").length;
+  document.getElementById("dailyProgress").textContent=done+" / "+total;
+  document.getElementById("dailyBar").style.width=(total?done/total*100:0)+"%";
 }
 
 function renderAchievements(){
- document.getElementById("achievementList").innerHTML=
-  achievementDefinitions.map(a=>{
-   const unlocked=state.achievements.includes(a.id);
-   return `<div class="quest">
-    <div class="quest-info">
-     <div class="quest-name">${unlocked?"🏆":"🔒"} ${a.name}</div>
-     <div class="quest-meta">${a.description}</div>
-    </div>
-    <span class="${unlocked?"green":"muted"} small">
-     ${unlocked?"UNLOCKED":"LOCKED"}
-    </span>
-   </div>`;
-  }).join("");
+  const achievements=[
+    ["first","First Mission","Complete your first mission.",totalCompletions()>=1],
+    ["five","Rising Monarch","Complete five missions.",totalCompletions()>=5],
+    ["twenty","Consistent Operator","Complete twenty missions.",totalCompletions()>=20],
+    ["level5","Level Five","Reach level five.",state.level>=5],
+    ["level10","Elite Monarch","Reach level ten.",state.level>=10],
+    ["pillar","Eight Pillars","Earn XP in all eight pillars.",Object.values(state.pillars).every(p=>p.xp>0)],
+    ["xp1000","Experience Seeker","Earn 1,000 total XP.",state.totalXP>=1000]
+  ];
+  achievements.forEach(a=>{
+    if(a[3]&&!state.achievements.includes(a[0])){
+      state.achievements.push(a[0]);
+      addHistory("ACHIEVEMENT UNLOCKED · "+a[1]);
+      save();
+    }
+  });
+  document.getElementById("achievementList").innerHTML=achievements.map(a=>
+    `<div class="quest">
+      <div style="font-size:23px">${a[3]?"🏆":"◇"}</div>
+      <div class="quest-info"><div class="quest-name">${a[1]}</div><div class="quest-meta">${a[2]}</div></div>
+      <span class="rank">${a[3]?"UNLOCKED":"LOCKED"}</span>
+    </div>`
+  ).join("");
 }
 
-function renderAnalytics(){
- document.getElementById("analyticsCompleted").textContent=totalCompletions();
- document.getElementById("analyticsXP").textContent=state.totalXP;
- document.getElementById("analyticsObjectives").textContent=
-  state.milestones.filter(m=>!m.done).length;
+function checkAchievements(){renderAchievements()}
 
- document.getElementById("analyticsPillars").innerHTML=
-  Object.keys(pillars).map(k=>{
-   const p=pillarProgress(k);
-   return `<div class="pillar">
-    <div class="top small">
-     <span>${pillars[k].name}</span>
-     <span class="cyan">${p.xp} XP · ${p.rank}</span>
-    </div>
-    <div class="track"><div class="fill" style="width:${p.progress}%"></div></div>
-   </div>`;
-  }).join("");
-
- document.getElementById("analyticsHistory").innerHTML=
-  state.history.length?state.history.slice(0,15).map(h=>`
-   <div class="history-item">
-    ${escapeHTML(h.message)}
-    <div class="small muted">${escapeHTML(h.date)}</div>
-   </div>`).join(""):'<div class="empty">No activity yet.</div>';
+function renderDashboard(){
+  document.getElementById("welcomeName").textContent=state.name;
+  document.getElementById("levelDisplay").textContent=state.level;
+  document.getElementById("rankDisplay").textContent=rankForXP(state.totalXP)+" OVERALL RANK";
+  document.getElementById("xpDisplay").textContent=state.totalXP.toLocaleString();
+  document.getElementById("streakDisplay").textContent=state.streak;
+  document.getElementById("completedDisplay").textContent=totalCompletions();
+  const required=state.level*100;
+  document.getElementById("levelProgressText").textContent=state.xp+" / "+required+" XP";
+  document.getElementById("levelProgress").style.width=Math.min(100,state.xp/required*100)+"%";
+  document.getElementById("nextLevelText").textContent=(required-state.xp)+" XP to next level";
 }
 
-function renderSettings(){
- document.getElementById("nameInput").value=state.name;
+function renderSchedule(){
+  document.getElementById("wakeTime").value=state.schedule.wake;
+  document.getElementById("bedTime").value=state.schedule.bed;
+  document.getElementById("choreTime").value=state.schedule.chore;
+  document.getElementById("socialTime").value=state.schedule.social;
+  document.getElementById("userName").value=state.name;
 }
 
 function renderAll(){
- renderDashboard();
- renderPillars();
- renderQuests();
- renderMissions();
- renderAchievements();
- renderAnalytics();
- renderSettings();
+  renderDashboard();
+  renderPillars();
+  renderQuests();
+  renderAchievements();
+  renderSchedule();
 }
-
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- })[c]);
-}
-
-/* =====================================
-   SETTINGS AND BACKUP
-===================================== */
 
 function saveName(){
- const name=document.getElementById("nameInput").value.trim();
- if(!name)return notify("Enter a name.");
- state.name=name;
- log("IDENTITY UPDATED");
- save();
- renderAll();
- notify("Identity updated.");
+  const name=document.getElementById("userName").value.trim();
+  if(!name)return toast("Enter a name first.");
+  state.name=name;
+  save();renderAll();toast("Identity updated.");
 }
 
-function exportData(){
- const blob=new Blob([JSON.stringify(state,null,2)],{
-  type:"application/json"
- });
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="CIPHER-MONARCH-2027-BACKUP.json";
- a.click();
- URL.revokeObjectURL(url);
- notify("Backup exported.");
-}
-
-document.getElementById("importFile").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  const imported=JSON.parse(await file.text());
-  if(!imported.stats||!imported.quests||!imported.name){
-   throw new Error("Invalid backup format");
-  }
-  if(!confirm("Replace current progress with this backup?"))return;
-  state={
-   ...freshState(),...imported,
-   stats:{...freshState().stats,...imported.stats}
+function saveSchedule(){
+  state.schedule={
+    wake:document.getElementById("wakeTime").value||"07:00",
+    bed:document.getElementById("bedTime").value||"23:00",
+    chore:document.getElementById("choreTime").value||"17:00",
+    social:document.getElementById("socialTime").value||"16:00"
   };
   save();
-  renderAll();
-  notify("Backup restored.");
- }catch(error){
-  notify("Invalid backup file.");
-  console.error(error);
- }
- e.target.value="";
-});
+  toast("Routine schedule saved.");
+}
+
+async function enableNotifications(){
+  if(!("Notification" in window)){
+    toast("This browser does not support notifications.");
+    return;
+  }
+  try{
+    const permission=await Notification.requestPermission();
+    document.getElementById("notificationStatus").textContent=
+      permission==="granted"?"Notifications permitted. Keep the app active for local scheduled reminders.":"Notifications are not permitted.";
+    toast(permission==="granted"?"Notification permission granted.":"Permission not granted.");
+  }catch(e){toast("Notification permission could not be requested.");}
+}
+
+function checkReminders(){
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+  const now=new Date();
+  const current=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  const key=today();
+  const reminders=[
+    ["wake","Wake-up protocol","Good morning. Your 07:00 morning mission is ready."],
+    ["bed","Bedtime protocol","It is time to wind down and prepare for tomorrow."],
+    ["chore","Household mission","Check your household mission."],
+    ["social","Social development","Time for your social development mission."]
+  ];
+  reminders.forEach(([id,title,body])=>{
+    if(current===state.schedule[id]&&state.reminderDates[id]!==key){
+      state.reminderDates[id]=key;
+      save();
+      new Notification(title,{body,icon:"./icon.svg"});
+    }
+  });
+}
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="cipher-monarch-backup.json";a.click();
+  URL.revokeObjectURL(url);
+  toast("Backup exported.");
+}
+
+function importBackup(){
+  const file=document.getElementById("importFile").files[0];
+  if(!file)return toast("Choose a backup file first.");
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(!data.pillars||!data.quests||typeof data.totalXP!=="number")throw new Error("Invalid backup");
+      if(!confirm("Replace current progress with this backup?"))return;
+      state={
+        ...freshState(),...data,
+        pillars:{...PILLARS,...data.pillars},
+        schedule:{...freshState().schedule,...(data.schedule||{})}
+      };
+      save();renderAll();toast("Backup restored.");
+    }catch(e){toast("Invalid backup file.");}
+  };
+  reader.readAsText(file);
+}
 
 function resetSystem(){
- if(!confirm("Are you sure you want to reset all Monarch progress?"))return;
- if(!confirm("Final confirmation: permanently erase this progress?"))return;
- localStorage.removeItem(STORAGE_KEY);
- location.reload();
+  if(!confirm("This will erase your Monarch progress. Have you exported a backup?"))return;
+  if(!confirm("Confirm permanent reset?"))return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
 }
 
-/* =====================================
-   INITIALIZATION
-===================================== */
+function checkAppStatus(){
+  document.getElementById("appStatus").textContent=
+    "Service worker: "+("serviceWorker" in navigator?"supported by this browser":"not supported")+
+    " · Notifications: "+("Notification" in window?"supported":"not supported");
+}
 
 function initialize(){
- Object.keys(pillars).forEach(k=>{
-  if(!state.stats[k]){
-   state.stats[k]={xp:0,rank:"E"};
+  prepareDailyQuests();
+  renderAll();
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js")
+      .then(()=>console.log("CIPHER MONARCH service worker registered."))
+      .catch(error=>console.error("Service worker registration failed:",error));
   }
- });
-
- document.getElementById("questPillar").innerHTML=
-  Object.keys(pillars).map(k=>
-   `<option value="${k}">${pillars[k].name}</option>`
-  ).join("");
-
- refreshBoss();
- prepareDailyQuests();
- checkAchievements();
- save();
- renderAll();
-
- console.log("CIPHER MONARCH 2027 initialized.");
+  setInterval(checkReminders,15000);
+  console.log("CIPHER MONARCH 2027 initialized.");
 }
 
-initialize();
+document.getElementById("questForm").addEventListener("submit",createQuest);
+document.getElementById("questPillar").innerHTML=Object.entries(PILLARS).map(([id,p])=>
+  `<option value="${id}">${safeText(p.name)}</option>`
+).join("");
 
+initialize();
 </script>
 </body>
 </html>
