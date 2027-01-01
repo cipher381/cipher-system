@@ -140,7 +140,7 @@ label{font-size:11px;color:var(--muted)}
 .mode-title{font-size:27px;font-weight:900;letter-spacing:2px}
 .mode-description{color:var(--muted);font-size:13px;line-height:1.8}
 
-/* Focus mode */
+/* MONARCH FOCUS */
 .focus-clock{
   font-size:clamp(48px,13vw,76px);font-weight:900;
   letter-spacing:2px;text-align:center;color:var(--cyan);
@@ -294,7 +294,7 @@ body.focus-screen{padding:0}
       3. Work until the timer ends.<br>
       4. Take a reasonable break afterwards.
     </div>
-    <p class="small muted">This mode changes the CIPHER MONARCH screen only. It cannot lock other apps or prevent you from leaving the browser.</p>
+    <p class="small muted">This mode provides an in-app focus screen, timer, XP rewards and screen-awake support where available. It cannot block other Android apps or prevent you from leaving the browser. Use Android Digital Wellbeing Focus Mode for actual app restrictions.</p>
   </div>
   <div class="card">
     <h3>YOUR FOCUS HISTORY</h3>
@@ -517,57 +517,80 @@ function migrateOldState(old){
 }
 
 let state=loadState();
+
 let focusTimer=null;
 let focusRemaining=25*60;
 let focusTotal=25*60;
 let focusRunning=false;
 let focusStartedAt=0;
+let focusEndsAt=0;
+let focusWakeLock=null;
+let focusSessionTask="";
+
 let cameraStream=null;
 let bedReminderShownDate="";
 
 function isBoardingMode(){return state.mode==="boarding"}
+
 function save(){
   try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
   catch(e){toast("Could not save. Export a backup and check device storage.")}
 }
+
 function today(){
   const d=new Date();
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
+
 function safeText(s){
   return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
 function safeId(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+
 function toast(message){
   const el=document.getElementById("toast");
   el.textContent=message;el.classList.add("show");
   clearTimeout(toast.timer);
   toast.timer=setTimeout(()=>el.classList.remove("show"),2600);
 }
+
 function rankForXP(xp){
   if(xp>=1500)return "S";if(xp>=1000)return "A";if(xp>=600)return "B";
   if(xp>=300)return "C";if(xp>=100)return "D";return "E";
 }
+
 function totalCompletions(){
   return state.quests.reduce((n,q)=>q.frequency==="daily"?n+(q.doneDates||[]).length:n+(q.done?1:0),0);
 }
+
 function isDoneToday(q){
   return q.frequency==="daily"?(q.doneDates||[]).includes(today()):!!q.done;
 }
+
 function addHistory(message){
   state.history.unshift({message,date:new Date().toLocaleString()});
   state.history=state.history.slice(0,150);
 }
+
 function addXP(pillar,amount,reason){
   if(isBoardingMode()||!state.pillars[pillar]||!Number.isFinite(amount)||amount<=0)return;
-  state.pillars[pillar].xp+=amount;state.totalXP+=amount;state.xp+=amount;
+  state.pillars[pillar].xp+=amount;
+  state.totalXP+=amount;
+  state.xp+=amount;
   addHistory("+"+amount+" XP · "+reason);
+
   while(state.xp>=state.level*100){
-    state.xp-=state.level*100;state.level++;
+    state.xp-=state.level*100;
+    state.level++;
     toast("LEVEL UP! MONARCH LEVEL "+state.level);
   }
-  save();checkAchievements();renderAll();
+
+  save();
+  checkAchievements();
+  renderAll();
 }
+
 function prepareDailyQuests(){
   if(isBoardingMode())return;
   const key=today();
@@ -579,84 +602,156 @@ function prepareDailyQuests(){
   });
   save();
 }
+
 function completeQuest(id){
   if(isBoardingMode())return;
   const q=state.quests.find(x=>x.id===id);
   if(!q||isDoneToday(q))return;
-  if(q.frequency==="daily"){q.doneDates=q.doneDates||[];q.doneDates.push(today())}
-  else q.done=true;
+
+  if(q.frequency==="daily"){
+    q.doneDates=q.doneDates||[];
+    q.doneDates.push(today());
+  }else{
+    q.done=true;
+  }
+
   addHistory("MISSION COMPLETED · "+q.name);
-  updateStreak();addXP(q.pillar,q.xp,q.name);
-  toast("Mission complete · +"+q.xp+" XP");renderAll();
+  updateStreak();
+  addXP(q.pillar,q.xp,q.name);
+  toast("Mission complete · +"+q.xp+" XP");
+  renderAll();
 }
+
 function updateStreak(){
-  const key=today();if(state.lastActiveDate===key)return;
-  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  const key=today();
+  if(state.lastActiveDate===key)return;
+
+  const yesterday=new Date();
+  yesterday.setDate(yesterday.getDate()-1);
   const y=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
+
   state.streak=state.lastActiveDate===y?state.streak+1:1;
-  state.lastActiveDate=key;save();
+  state.lastActiveDate=key;
+  save();
 }
+
 function createQuest(event){
   if(isBoardingMode()){event.preventDefault();return}
   event.preventDefault();
+
   const name=document.getElementById("questName").value.trim();
   const pillar=document.getElementById("questPillar").value;
   const xp=Number(document.getElementById("questReward").value);
   const frequency=document.getElementById("questFrequency").value;
+
   if(!name||!state.pillars[pillar])return;
-  state.quests.unshift({id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2),name,pillar,xp,frequency,done:false,doneDates:[],created:today()});
-  addHistory("MISSION CREATED · "+name);save();
-  document.getElementById("questForm").reset();renderAll();toast("Mission created.");
+
+  state.quests.unshift({
+    id:"custom_"+Date.now()+"_"+Math.random().toString(36).slice(2),
+    name,pillar,xp,frequency,done:false,doneDates:[],created:today()
+  });
+
+  addHistory("MISSION CREATED · "+name);
+  save();
+  document.getElementById("questForm").reset();
+  renderAll();
+  toast("Mission created.");
 }
+
 function deleteQuest(id){
   if(isBoardingMode())return;
+
   const q=state.quests.find(x=>x.id===id);
   if(!q||!confirm("Delete this mission?"))return;
-  state.quests=state.quests.filter(x=>x.id!==id);save();renderAll();toast("Mission deleted.");
+
+  state.quests=state.quests.filter(x=>x.id!==id);
+  save();
+  renderAll();
+  toast("Mission deleted.");
 }
+
 function showPage(id){
   if(isBoardingMode())return;
+
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-  const page=document.getElementById(id);if(!page)return;
+
+  const page=document.getElementById(id);
+  if(!page)return;
+
   page.classList.add("active");
+
   const button=document.querySelector('.nav button[data-page="'+id+'"]');
   if(button)button.classList.add("active");
-  renderAll();window.scrollTo({top:0,behavior:"smooth"});
+
+  renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function renderPillars(){
   document.getElementById("pillarList").innerHTML=Object.entries(state.pillars).map(([id,p])=>{
     const rank=rankForXP(p.xp);
     const next=[100,300,600,1000,1500].find(n=>p.xp<n)||1500;
     const previous=({E:0,D:100,C:300,B:600,A:1000,S:1500})[rank];
     const progress=rank==="S"?100:Math.min(100,(p.xp-previous)/(next-previous)*100);
-    return `<div class="pillar"><div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rank} RANK</span></div>
-    <p class="small muted">${safeText(p.desc)}</p><div class="row"><span class="small muted">${p.xp} XP</span><span class="small xp">${rank==="S"?"MASTERED":next-p.xp+" XP to next rank"}</span></div>
-    <div class="progress"><div style="width:${progress}%"></div></div></div>`;
+
+    return `<div class="pillar">
+      <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rank} RANK</span></div>
+      <p class="small muted">${safeText(p.desc)}</p>
+      <div class="row"><span class="small muted">${p.xp} XP</span><span class="small xp">${rank==="S"?"MASTERED":next-p.xp+" XP to next rank"}</span></div>
+      <div class="progress"><div style="width:${progress}%"></div></div>
+    </div>`;
   }).join("");
+
   document.getElementById("dashboardPillars").innerHTML=Object.entries(state.pillars).map(([id,p])=>
-    `<div class="pillar"><div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rankForXP(p.xp)}</span></div><div class="progress"><div style="width:${Math.min(100,p.xp/1500*100)}%"></div></div></div>`
+    `<div class="pillar">
+      <div class="row"><span class="pillar-title">${safeText(p.name)}</span><span class="rank">${rankForXP(p.xp)}</span></div>
+      <div class="progress"><div style="width:${Math.min(100,p.xp/1500*100)}%"></div></div>
+    </div>`
   ).join("");
 }
+
 function renderQuests(){
   const list=state.quests.filter(q=>q.frequency!=="daily"||q.created===today()||!isDoneToday(q));
+
   document.getElementById("questCount").textContent=list.length+" missions";
+
   document.getElementById("questList").innerHTML=list.length?list.map(q=>{
-    const done=isDoneToday(q),id=safeId(q.id);
-    return `<div class="quest ${done?"done":""}"><div class="quest-info"><div class="quest-name">${safeText(q.name)}</div><div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"Mission")} · ${q.frequency==="daily"?"DAILY":"ONE TIME"}</div></div>
-    <span class="xp">+${q.xp} XP</span><button type="button" class="complete-btn" ${done?"disabled":""} onclick="completeQuest('${id}')">${done?"COMPLETED":"COMPLETE"}</button>
-    ${q.frequency!=="daily"?`<button type="button" class="btn danger" onclick="deleteQuest('${id}')">×</button>`:""}</div>`;
+    const done=isDoneToday(q);
+    const id=safeId(q.id);
+
+    return `<div class="quest ${done?"done":""}">
+      <div class="quest-info">
+        <div class="quest-name">${safeText(q.name)}</div>
+        <div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"Mission")} · ${q.frequency==="daily"?"DAILY":"ONE TIME"}</div>
+      </div>
+      <span class="xp">+${q.xp} XP</span>
+      <button type="button" class="complete-btn" ${done?"disabled":""} onclick="completeQuest('${id}')">${done?"COMPLETED":"COMPLETE"}</button>
+      ${q.frequency!=="daily"?`<button type="button" class="btn danger" onclick="deleteQuest('${id}')">×</button>`:""}
+    </div>`;
   }).join(""):'<div class="empty">No missions available.</div>';
+
   const daily=state.quests.filter(q=>q.frequency==="daily"&&q.created===today());
+
   document.getElementById("dashboardQuests").innerHTML=daily.map(q=>{
-    const done=isDoneToday(q),id=safeId(q.id);
-    return `<div class="quest ${done?"done":""}"><div class="quest-info"><div class="quest-name">${safeText(q.name)}</div><div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"")}</div></div>
-    <span class="xp">+${q.xp} XP</span><button type="button" class="complete-btn" ${done?"disabled":""} onclick="completeQuest('${id}')">${done?"DONE":"COMPLETE"}</button></div>`;
+    const done=isDoneToday(q);
+    const id=safeId(q.id);
+
+    return `<div class="quest ${done?"done":""}">
+      <div class="quest-info">
+        <div class="quest-name">${safeText(q.name)}</div>
+        <div class="quest-meta">${safeText(state.pillars[q.pillar]?.name||"")}</div>
+      </div>
+      <span class="xp">+${q.xp} XP</span>
+      <button type="button" class="complete-btn" ${done?"disabled":""} onclick="completeQuest('${id}')">${done?"DONE":"COMPLETE"}</button>
+    </div>`;
   }).join("");
+
   const done=daily.filter(isDoneToday).length,total=daily.length;
   document.getElementById("dailyProgress").textContent=done+" / "+total;
   document.getElementById("dailyBar").style.width=(total?done/total*100:0)+"%";
 }
+
 function renderAchievements(){
   const achievements=[
     ["first","First Mission","Complete your first mission.",totalCompletions()>=1],
@@ -667,16 +762,31 @@ function renderAchievements(){
     ["pillar","Eight Pillars","Earn XP in all eight pillars.",Object.values(state.pillars).every(p=>p.xp>0)],
     ["xp1000","Experience Seeker","Earn 1,000 total XP.",state.totalXP>=1000]
   ];
+
   achievements.forEach(a=>{
     if(a[3]&&!state.achievements.includes(a[0])){
-      state.achievements.push(a[0]);addHistory("ACHIEVEMENT UNLOCKED · "+a[1]);save();
+      state.achievements.push(a[0]);
+      addHistory("ACHIEVEMENT UNLOCKED · "+a[1]);
+      save();
     }
   });
+
   document.getElementById("achievementList").innerHTML=achievements.map(a=>
-    `<div class="quest"><div style="font-size:23px">${a[3]?"🏆":"◇"}</div><div class="quest-info"><div class="quest-name">${a[1]}</div><div class="quest-meta">${a[2]}</div></div><span class="rank">${a[3]?"UNLOCKED":"LOCKED"}</span></div>`
+    `<div class="quest">
+      <div style="font-size:23px">${a[3]?"🏆":"◇"}</div>
+      <div class="quest-info">
+        <div class="quest-name">${a[1]}</div>
+        <div class="quest-meta">${a[2]}</div>
+      </div>
+      <span class="rank">${a[3]?"UNLOCKED":"LOCKED"}</span>
+    </div>`
   ).join("");
 }
-function checkAchievements(){if(!isBoardingMode())renderAchievements()}
+
+function checkAchievements(){
+  if(!isBoardingMode())renderAchievements();
+}
+
 function renderDashboard(){
   document.getElementById("welcomeName").textContent=state.name;
   document.getElementById("levelDisplay").textContent=state.level;
@@ -684,13 +794,17 @@ function renderDashboard(){
   document.getElementById("xpDisplay").textContent=state.totalXP.toLocaleString();
   document.getElementById("streakDisplay").textContent=state.streak;
   document.getElementById("completedDisplay").textContent=totalCompletions();
+
   const required=state.level*100;
+
   document.getElementById("levelProgressText").textContent=state.xp+" / "+required+" XP";
   document.getElementById("levelProgress").style.width=Math.min(100,state.xp/required*100)+"%";
   document.getElementById("nextLevelText").textContent=(required-state.xp)+" XP to next level";
+
   document.getElementById("focusRecord").textContent=state.focus.sessions+" sessions";
   document.getElementById("focusMinutesTotal").textContent=state.focus.totalMinutes+" min";
 }
+
 function renderSchedule(){
   document.getElementById("wakeTime").value=state.schedule.wake;
   document.getElementById("bedTime").value=state.schedule.bed;
@@ -698,249 +812,530 @@ function renderSchedule(){
   document.getElementById("socialTime").value=state.schedule.social;
   document.getElementById("userName").value=state.name;
 }
+
 function updateModeDisplay(){
   const boarding=isBoardingMode();
   const overlay=document.getElementById("boardingOverlay");
   const nav=document.getElementById("mainNav");
   const button=document.getElementById("boardingModeButton");
+
   overlay.classList.toggle("active",boarding);
   nav.style.display=boarding?"none":"flex";
+
   document.getElementById("headerStatus").textContent=boarding?"● SCHOOL MODE · PAUSED":"● HOLIDAY MODE · ONLINE";
   document.getElementById("modeLabel").textContent=boarding?"BOARDING SCHOOL MODE":"HOLIDAY MODE";
   document.getElementById("modeStatus").textContent=boarding?"PAUSED":"ACTIVE";
   document.getElementById("modeDescription").textContent=boarding?"Your Monarch system is paused. Your progress is preserved.":"All Monarch features are running normally.";
+
   button.textContent=boarding?"RETURN TO HOLIDAY MODE":"ACTIVATE BOARDING SCHOOL MODE";
   button.onclick=boarding?switchToHoliday:switchToBoarding;
-  button.style.display="block";button.style.visibility="visible";
+  button.style.display="block";
+  button.style.visibility="visible";
 }
+
 function renderFocusHistory(){
   const history=state.focus.history||[];
+
   document.getElementById("focusHistory").innerHTML=history.length
-    ?history.slice(0,8).map(item=>`<div class="quest"><div class="quest-info"><div class="quest-name">${safeText(item.task||"Focus session")}</div><div class="quest-meta">${safeText(item.date||"")}</div></div><span class="xp">${Number(item.minutes)||0} min</span></div>`).join("")
+    ?history.slice(0,8).map(item=>
+      `<div class="quest">
+        <div class="quest-info">
+          <div class="quest-name">${safeText(item.task||"Focus session")}</div>
+          <div class="quest-meta">${safeText(item.date||"")}</div>
+        </div>
+        <span class="xp">${Number(item.minutes)||0} min</span>
+      </div>`
+    ).join("")
     :"No completed sessions yet.";
 }
+
 function renderWake(){
   const done=state.wakeVerifiedDate===today();
+
   document.getElementById("wakeDateStatus").textContent=done?"COMPLETED TODAY":"NOT VERIFIED";
   document.getElementById("wakeStatus").textContent=done?"Morning check-in complete. Your day has been recorded.":"Complete the morning interaction to confirm your check-in.";
 }
+
 function renderAll(){
-  renderDashboard();renderPillars();renderQuests();renderAchievements();
-  renderSchedule();updateModeDisplay();renderFocusHistory();renderWake();
+  renderDashboard();
+  renderPillars();
+  renderQuests();
+  renderAchievements();
+  renderSchedule();
+  updateModeDisplay();
+  renderFocusHistory();
+  renderWake();
 }
 
-/* Boarding School / Holiday mode */
+/* BOARDING SCHOOL / HOLIDAY MODE */
+
 function switchToBoarding(){
   if(isBoardingMode())return;
+
   if(!confirm("Activate Boarding School Mode?\n\nYour quests, XP, reminders and routines will pause. Your progress will be preserved."))return;
-  state.mode="boarding";pauseFocus();stopCamera();save();updateModeDisplay();toast("Boarding School Mode activated.");
+
+  if(focusRunning)pauseFocus();
+
+  state.mode="boarding";
+  stopCamera();
+  save();
+  updateModeDisplay();
+  toast("Boarding School Mode activated.");
 }
+
 function switchToHoliday(){
   if(!isBoardingMode())return;
+
   if(!confirm("Reactivate CIPHER MONARCH and resume your progress?"))return;
-  state.mode="holiday";save();prepareDailyQuests();renderAll();toast("Holiday Mode activated. Welcome back.");
+
+  state.mode="holiday";
+  save();
+  prepareDailyQuests();
+  renderAll();
+  toast("Holiday Mode activated. Welcome back.");
 }
+
 function saveName(){
   if(isBoardingMode())return;
+
   const name=document.getElementById("userName").value.trim();
   if(!name)return toast("Enter a name first.");
-  state.name=name;save();renderAll();toast("Identity updated.");
+
+  state.name=name;
+  save();
+  renderAll();
+  toast("Identity updated.");
 }
+
 function saveSchedule(){
   if(isBoardingMode())return;
+
   state.schedule={
     wake:document.getElementById("wakeTime").value||"07:00",
     bed:document.getElementById("bedTime").value||"23:00",
     chore:document.getElementById("choreTime").value||"17:00",
     social:document.getElementById("socialTime").value||"16:00"
   };
-  save();toast("Routine schedule saved.");
+
+  save();
+  toast("Routine schedule saved.");
 }
+
 async function enableNotifications(){
   if(isBoardingMode())return;
+
   if(!("Notification" in window))return toast("This browser does not support notifications.");
+
   try{
     const permission=await Notification.requestPermission();
+
     document.getElementById("notificationStatus").textContent=permission==="granted"
       ?"Notifications permitted. Keep the app active for local scheduled reminders."
       :"Notifications are not permitted.";
+
     toast(permission==="granted"?"Notification permission granted.":"Permission not granted.");
-  }catch(e){toast("Notification permission could not be requested.")}
+  }catch(e){
+    toast("Notification permission could not be requested.");
+  }
 }
+
 function checkReminders(){
   if(isBoardingMode())return;
+
   const now=new Date();
   const current=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
   const key=today();
+
   if(current===state.schedule.bed&&bedReminderShownDate!==key){
     bedReminderShownDate=key;
     document.getElementById("bedOverlay").classList.add("active");
   }
+
   if(!("Notification" in window)||Notification.permission!=="granted")return;
+
   const reminders=[
     ["wake","Wake-up protocol","Good morning. Your morning mission is ready."],
     ["bed","Bedtime protocol","It is time to wind down and prepare for tomorrow."],
     ["chore","Household mission","Check your household mission."],
     ["social","Social development","Time for your social development mission."]
   ];
+
   reminders.forEach(([id,title,body])=>{
     if(current===state.schedule[id]&&state.reminderDates[id]!==key){
-      state.reminderDates[id]=key;save();
+      state.reminderDates[id]=key;
+      save();
       new Notification(title,{body,icon:"./icon.svg"});
     }
   });
 }
-function closeBedOverlay(){document.getElementById("bedOverlay").classList.remove("active")}
 
-/* Focus timer */
+function closeBedOverlay(){
+  document.getElementById("bedOverlay").classList.remove("active");
+}
+
+/* MONARCH FOCUS — FINAL SYSTEM */
+
 function formatTime(seconds){
-  const m=Math.floor(Math.max(0,seconds)/60);
-  const s=Math.max(0,seconds)%60;
+  const safe=Math.max(0,Math.ceil(seconds));
+  const m=Math.floor(safe/60);
+  const s=safe%60;
+
   return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
 }
+
 function updateFocusDisplay(){
   const text=formatTime(focusRemaining);
+
   document.getElementById("focusClock").textContent=text;
   document.getElementById("focusScreenClock").textContent=text;
-  const pct=focusTotal?((focusTotal-focusRemaining)/focusTotal)*100:0;
+
+  const pct=focusTotal
+    ?((focusTotal-focusRemaining)/focusTotal)*100
+    :0;
+
   document.getElementById("focusBar").style.width=pct+"%";
 }
-function startFocus(){
+
+async function requestFocusWakeLock(){
+  if(!("wakeLock" in navigator)){
+    document.getElementById("focusStatus").textContent=
+      "Focus active. Automatic screen-awake support is unavailable in this browser.";
+    return;
+  }
+
+  try{
+    if(focusWakeLock&&!focusWakeLock.released)return;
+
+    focusWakeLock=await navigator.wakeLock.request("screen");
+
+    focusWakeLock.addEventListener("release",()=>{
+      focusWakeLock=null;
+    });
+  }catch(error){
+    focusWakeLock=null;
+    console.log("Wake Lock unavailable:",error);
+  }
+}
+
+async function releaseFocusWakeLock(){
+  if(!focusWakeLock)return;
+
+  try{
+    await focusWakeLock.release();
+  }catch(error){
+    console.log("Wake Lock release:",error);
+  }
+
+  focusWakeLock=null;
+}
+
+async function startFocus(){
   if(isBoardingMode())return;
   if(focusRunning)return;
-  if(focusRemaining<=0){
-    focusTotal=Number(document.getElementById("focusDuration").value)*60;
-    focusRemaining=focusTotal;
-  }
+
   if(!focusStartedAt){
     focusTotal=Number(document.getElementById("focusDuration").value)*60;
     focusRemaining=focusTotal;
     focusStartedAt=Date.now();
+
+    focusSessionTask=
+      document.getElementById("focusTask").value.trim()||
+      "Focus session";
   }
+
   focusRunning=true;
+  focusEndsAt=Date.now()+(focusRemaining*1000);
+
   document.getElementById("focusStartButton").disabled=true;
   document.getElementById("focusPauseButton").disabled=false;
-  document.getElementById("focusStatus").textContent="Focus session in progress.";
-  document.getElementById("focusScreenTask").textContent=document.getElementById("focusTask").value.trim()||"One task. One session.";
+
+  document.getElementById("focusStatus").textContent=
+    "Focus session active. Stay on your chosen task.";
+
+  document.getElementById("focusScreenTask").textContent=
+    focusSessionTask;
+
   document.getElementById("focusScreenOverlay").classList.add("active");
-  updateFocusDisplay();
-  focusTimer=setInterval(()=>{
-    if(!focusRunning)return;
-    focusRemaining=Math.max(0,focusRemaining-1);
-    updateFocusDisplay();
-    if(focusRemaining<=0)finishFocus();
-  },1000);
+
+  await requestFocusWakeLock();
+
+  if(!focusRunning)return;
+
+  clearInterval(focusTimer);
+  focusTimer=setInterval(updateFocusTimer,500);
+
+  updateFocusTimer();
 }
+
+function updateFocusTimer(){
+  if(!focusRunning)return;
+
+  focusRemaining=Math.max(
+    0,
+    Math.ceil((focusEndsAt-Date.now())/1000)
+  );
+
+  updateFocusDisplay();
+
+  if(focusRemaining<=0){
+    finishFocus();
+  }
+}
+
 function pauseFocus(){
   if(!focusRunning)return;
-  focusRunning=false;clearInterval(focusTimer);
+
+  focusRemaining=Math.max(
+    0,
+    Math.ceil((focusEndsAt-Date.now())/1000)
+  );
+
+  focusRunning=false;
+  clearInterval(focusTimer);
+
+  releaseFocusWakeLock();
+
   document.getElementById("focusStartButton").disabled=false;
   document.getElementById("focusPauseButton").disabled=true;
-  document.getElementById("focusStatus").textContent="Session paused. Resume when ready.";
+
+  document.getElementById("focusStatus").textContent=
+    "Session paused. Resume when ready.";
+
   document.getElementById("focusScreenOverlay").classList.remove("active");
-}
-function finishFocus(){
-  clearInterval(focusTimer);focusRunning=false;
-  const minutes=Math.round(focusTotal/60);
-  const task=document.getElementById("focusTask").value.trim()||"Focus session";
-  state.focus.sessions=(Number(state.focus.sessions)||0)+1;
-  state.focus.totalMinutes=(Number(state.focus.totalMinutes)||0)+minutes;
-  state.focus.history=state.focus.history||[];
-  state.focus.history.unshift({task,minutes,date:new Date().toLocaleString()});
-  state.focus.history=state.focus.history.slice(0,30);
-  addHistory("FOCUS SESSION · "+minutes+" MIN · "+task);
-  save();
-  focusRemaining=0;
-  document.getElementById("focusStatus").textContent="Session complete. Take a short break.";
-  document.getElementById("focusStartButton").disabled=false;
-  document.getElementById("focusPauseButton").disabled=true;
-  document.getElementById("focusScreenOverlay").classList.remove("active");
-  updateFocusDisplay();renderAll();toast("Focus session complete.");
-  focusStartedAt=0;
-}
-function endFocus(){
-  if(focusRunning){
-    if(!confirm("End this focus session? It will not be counted as completed."))return;
-  }
-  clearInterval(focusTimer);focusRunning=false;focusStartedAt=0;
-  focusTotal=Number(document.getElementById("focusDuration").value)*60;
-  focusRemaining=focusTotal;
-  document.getElementById("focusStartButton").disabled=false;
-  document.getElementById("focusPauseButton").disabled=true;
-  document.getElementById("focusStatus").textContent="Session ended. You can start a new one.";
-  document.getElementById("focusScreenOverlay").classList.remove("active");
+
   updateFocusDisplay();
 }
+
+function finishFocus(){
+  if(!focusRunning)return;
+
+  focusRunning=false;
+  clearInterval(focusTimer);
+  releaseFocusWakeLock();
+
+  const minutes=Math.round(focusTotal/60);
+  const task=focusSessionTask||"Focus session";
+
+  const rewards={
+    15:10,
+    25:20,
+    30:25,
+    45:35,
+    60:45
+  };
+
+  const reward=rewards[minutes]||10;
+
+  state.focus.sessions=(Number(state.focus.sessions)||0)+1;
+
+  state.focus.totalMinutes=
+    (Number(state.focus.totalMinutes)||0)+minutes;
+
+  state.focus.history=state.focus.history||[];
+
+  state.focus.history.unshift({
+    task,
+    minutes,
+    date:new Date().toLocaleString()
+  });
+
+  state.focus.history=state.focus.history.slice(0,30);
+
+  addHistory(
+    "FOCUS SESSION COMPLETED · "+minutes+
+    " MIN · "+task
+  );
+
+  focusRemaining=0;
+  focusStartedAt=0;
+  focusEndsAt=0;
+  focusSessionTask="";
+
+  save();
+
+  document.getElementById("focusStatus").textContent=
+    "Session completed. Take a reasonable break.";
+
+  document.getElementById("focusStartButton").disabled=false;
+  document.getElementById("focusPauseButton").disabled=true;
+
+  document.getElementById("focusScreenOverlay").classList.remove("active");
+
+  updateFocusDisplay();
+
+  addXP("INT",reward,"Completed focus session");
+
+  renderAll();
+
+  toast("FOCUS COMPLETE · +"+reward+" XP");
+
+  if("Notification" in window&&Notification.permission==="granted"){
+    try{
+      new Notification("MONARCH FOCUS COMPLETE",{
+        body:"You completed "+minutes+" minutes of focused work. +"+reward+" XP."
+      });
+    }catch(error){
+      console.log("Completion notification unavailable.");
+    }
+  }
+}
+
+function endFocus(){
+  if(focusRunning){
+    if(!confirm(
+      "End this focus session? It will not earn XP or count as completed."
+    ))return;
+  }
+
+  clearInterval(focusTimer);
+
+  focusRunning=false;
+  focusStartedAt=0;
+  focusEndsAt=0;
+  focusSessionTask="";
+
+  releaseFocusWakeLock();
+
+  focusTotal=Number(document.getElementById("focusDuration").value)*60;
+  focusRemaining=focusTotal;
+
+  document.getElementById("focusStartButton").disabled=false;
+  document.getElementById("focusPauseButton").disabled=true;
+
+  document.getElementById("focusStatus").textContent=
+    "Session ended. You can start a new one.";
+
+  document.getElementById("focusScreenOverlay").classList.remove("active");
+
+  updateFocusDisplay();
+}
+
 function leaveFocusScreen(){
   document.getElementById("focusScreenOverlay").classList.remove("active");
 }
+
 document.getElementById("focusDuration").addEventListener("change",()=>{
-  if(focusRunning)return;
+  if(focusRunning||focusStartedAt)return;
+
   focusTotal=Number(document.getElementById("focusDuration").value)*60;
-  focusRemaining=focusTotal;focusStartedAt=0;updateFocusDisplay();
+  focusRemaining=focusTotal;
+
+  updateFocusDisplay();
 });
 
-/* Morning check and optional camera preview */
+document.addEventListener("visibilitychange",()=>{
+  if(!focusRunning)return;
+
+  if(document.visibilityState==="visible"){
+    updateFocusTimer();
+
+    if(focusRunning){
+      requestFocusWakeLock();
+    }
+  }
+});
+
+/* MORNING CHECK AND OPTIONAL CAMERA PREVIEW */
+
 async function startCamera(){
   if(isBoardingMode())return;
+
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     toast("Camera preview is unavailable in this browser or connection.");
     return;
   }
+
   try{
     cameraStream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:"user"},audio:false
+      video:{facingMode:"user"},
+      audio:false
     });
+
     const video=document.getElementById("cameraPreview");
     video.srcObject=cameraStream;
     video.style.display="block";
+
     await video.play();
+
     toast("Camera preview active. Nothing is being recorded.");
   }catch(error){
     toast("Camera permission was denied or the camera is unavailable.");
   }
 }
+
 function stopCamera(){
   if(cameraStream){
     cameraStream.getTracks().forEach(track=>track.stop());
     cameraStream=null;
   }
+
   const video=document.getElementById("cameraPreview");
-  video.pause();video.srcObject=null;video.style.display="none";
-}
-function completeWakeChallenge(){
-  if(isBoardingMode())return;
-  if(state.wakeVerifiedDate===today())return toast("Today's morning check-in is already complete.");
-  if(!confirm("Confirm that you are up and ready to begin your day?"))return;
-  state.wakeVerifiedDate=today();
-  addHistory("MORNING CHECK-IN COMPLETED");
-  updateStreak();save();stopCamera();renderAll();
-  toast("Morning check-in complete. Have a good day.");
-}
-function updateWakeClock(){
-  const d=new Date();
-  document.getElementById("wakeClock").textContent=
-    String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  video.pause();
+  video.srcObject=null;
+  video.style.display="none";
 }
 
-/* Backup and application */
+function completeWakeChallenge(){
+  if(isBoardingMode())return;
+
+  if(state.wakeVerifiedDate===today()){
+    return toast("Today's morning check-in is already complete.");
+  }
+
+  if(!confirm("Confirm that you are up and ready to begin your day?"))return;
+
+  state.wakeVerifiedDate=today();
+
+  addHistory("MORNING CHECK-IN COMPLETED");
+  updateStreak();
+  save();
+  stopCamera();
+  renderAll();
+
+  toast("Morning check-in complete. Have a good day.");
+}
+
+function updateWakeClock(){
+  const d=new Date();
+
+  document.getElementById("wakeClock").textContent=
+    String(d.getHours()).padStart(2,"0")+":"+
+    String(d.getMinutes()).padStart(2,"0");
+}
+
+/* BACKUP AND APPLICATION */
+
 function exportBackup(){
   const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
-  a.href=url;a.download="cipher-monarch-backup.json";a.click();
-  URL.revokeObjectURL(url);toast("Backup exported.");
+
+  a.href=url;
+  a.download="cipher-monarch-backup.json";
+  a.click();
+
+  URL.revokeObjectURL(url);
+  toast("Backup exported.");
 }
+
 function importBackup(){
   if(isBoardingMode())return;
+
   const file=document.getElementById("importFile").files[0];
   if(!file)return toast("Choose a backup file first.");
+
   const reader=new FileReader();
+
   reader.onload=()=>{
     try{
       const data=JSON.parse(reader.result);
-      if(!data.pillars||!data.quests||typeof data.totalXP!=="number")throw new Error("Invalid backup");
+
+      if(!data.pillars||!data.quests||typeof data.totalXP!=="number"){
+        throw new Error("Invalid backup");
+      }
+
       if(!confirm("Replace current progress with this backup?"))return;
+
       state={
         ...freshState(),...data,
         mode:data.mode==="boarding"?"boarding":"holiday",
@@ -948,42 +1343,71 @@ function importBackup(){
         schedule:{...freshState().schedule,...(data.schedule||{})},
         focus:{...freshState().focus,...(data.focus||{})}
       };
-      save();renderAll();toast("Backup restored.");
-    }catch(e){toast("Invalid backup file.")}
+
+      save();
+      renderAll();
+      toast("Backup restored.");
+    }catch(e){
+      toast("Invalid backup file.");
+    }
   };
+
   reader.readAsText(file);
 }
+
 function resetSystem(){
   if(!confirm("This will erase your Monarch progress. Have you exported a backup?"))return;
   if(!confirm("Confirm permanent reset?"))return;
-  localStorage.removeItem(STORAGE_KEY);location.reload();
+
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
 }
+
 function checkAppStatus(){
   document.getElementById("appStatus").textContent=
     "Service worker: "+("serviceWorker" in navigator?"supported by this browser":"not supported")+
     " · Notifications: "+("Notification" in window?"supported":"not supported")+
-    " · Camera: "+(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?"available on secure connection":"unavailable");
+    " · Camera: "+(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?"available on secure connection":"unavailable")+
+    " · Screen Wake Lock: "+("wakeLock" in navigator?"supported":"not supported");
 }
 
+/* INITIALIZATION */
+
 function initialize(){
-  if(!isBoardingMode())prepareDailyQuests();
+  if(!isBoardingMode()){
+    prepareDailyQuests();
+  }
+
   document.getElementById("questPillar").innerHTML=Object.entries(PILLARS).map(([id,p])=>
     `<option value="${id}">${safeText(p.name)}</option>`
   ).join("");
+
   document.getElementById("questForm").addEventListener("submit",createQuest);
+
   focusTotal=Number(document.getElementById("focusDuration").value)*60;
   focusRemaining=focusTotal;
-  updateFocusDisplay();updateWakeClock();renderAll();
+
+  updateFocusDisplay();
+  updateWakeClock();
+  renderAll();
+
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("./sw.js")
       .then(()=>console.log("CIPHER MONARCH service worker registered."))
       .catch(error=>console.error("Service worker registration failed:",error));
   }
+
   setInterval(checkReminders,15000);
   setInterval(updateWakeClock,15000);
+
   console.log("CIPHER MONARCH 2027 initialized.");
 }
-window.addEventListener("beforeunload",stopCamera);
+
+window.addEventListener("beforeunload",()=>{
+  stopCamera();
+  releaseFocusWakeLock();
+});
+
 initialize();
 </script>
 </body>
